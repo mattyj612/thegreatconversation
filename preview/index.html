@@ -70,7 +70,8 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    body { position: relative; overflow-x: hidden; }
+    /* the blue comes from the page root, so things placed under the grid (z-index -1) still show */
+    body { position: relative; overflow-x: hidden; background: transparent; }
 
     /* the engineering grid: one grid runs under the banner and down the whole page */
     body::before {
@@ -275,6 +276,32 @@
     /* ---------- FULL LECTURE ----------
        three equal ways in: watch, listen, read. Each is a solid card in a
        slightly lighter blue, lifted off the grid by a soft shadow; it rises a little on hover. */
+    /* the lecture is the evening's main event, so it gets its own room: the page's blue fades into
+       near-black, with plenty of space around the three ways in, then fades back to blue */
+    #watch {
+      --fade: clamp(110px, 11vw, 180px);
+      margin-top: calc(var(--gap) * 0.5);
+      padding: calc(var(--fade) + var(--gap) * 0.25) 0 var(--fade);
+    }
+    /* the room is wider than the text column, so the three ways in can be big */
+    #watch .wrap { max-width: 1310px; }
+    #watch + .band { padding-top: calc(var(--gap) * 0.6); }
+    @media (max-width: 760px) {
+      #watch { --fade: 72px; --fade-b: 44px; margin-top: calc(var(--gap) * 0.4); padding: calc(var(--fade) + 8px) 0 var(--fade-b); }
+      #watch + .band { padding-top: 14px; }
+      #watch .eyebrow { margin-bottom: 22px; }
+      .ways { gap: 18px; }
+    }
+    /* the dark sits under the page's grid (z-index -1), so the grid runs on through the room */
+    #watch::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to bottom, var(--blue) 0, var(--ink) var(--fade),
+        var(--ink) calc(100% - var(--fade-b, var(--fade))), var(--blue) 100%);
+    }
+    #watch .eyebrow { margin-bottom: clamp(30px, 4vw, 56px); }
     .ways {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -288,7 +315,7 @@
       text-decoration: none;
       background: var(--card);
       overflow: hidden;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 18px 40px rgba(4,10,70,0.32), 0 4px 12px rgba(4,10,70,0.22);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 24px 60px rgba(0,0,0,0.55), 0 0 90px rgba(40,70,255,0.16);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .way-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ink); }
@@ -302,6 +329,16 @@
       user-select: none;
       -webkit-user-drag: none;
     }
+    /* the applause photo, tinted toward night blue as the YouTube thumbnail was */
+    .way-img.tint { position: relative; }
+    .way-img.tint::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(8,14,70,0.34), rgba(6,8,40,0.24));
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
     .way-label {
       display: flex;
       align-items: center;
@@ -314,7 +351,7 @@
     .way-label svg { width: 20px; height: 20px; flex: none; }
     .way:hover, .way:focus-visible {
       transform: translateY(-6px);
-      box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 28px 60px rgba(4,10,70,0.38), 0 8px 18px rgba(4,10,70,0.24);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 34px 80px rgba(0,0,0,0.6), 0 0 110px rgba(40,70,255,0.26);
     }
     .way:hover .way-img img { transform: scale(1.04); }
     .way:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
@@ -706,7 +743,7 @@
       <h2 class="eyebrow">The Lecture</h2>
       <div class="ways">
         <a class="way" href="https://www.youtube.com/live/FgXKsetK1M4" target="_blank" rel="noopener">
-          <span class="way-img"><img src="/photos/youtube-thumbnail.jpg" width="1280" height="720" alt="" loading="lazy" draggable="false" style="--pos: 0% 50%"></span>
+          <span class="way-img tint"><img src="/photos/RCL_5205.jpg" width="1201" height="1800" alt="" loading="lazy" draggable="false" style="--pos: 50% 58%"></span>
           <span class="way-label">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
             Watch on YouTube
@@ -802,8 +839,7 @@
 
   <footer>
     <div class="footer-inner">
-      <span>May 27, 2026</span>
-      <span class="center">The Great Conversation</span>
+      <span>The Great Conversation</span>
       <span>Toronto</span>
     </div>
   </footer>
