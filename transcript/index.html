@@ -1,0 +1,1727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read the Lecture | The Great Conversation</title>
+  <meta name="description" content="The full text of The Great Conversation, a lecture by Matthew Jordan at the Isabel Bader Theatre, Toronto, May 27, 2026.">
+  <meta property="og:title" content="The Great Conversation: Read the Lecture">
+  <meta property="og:description" content="The full text of The Great Conversation, a lecture by Matthew Jordan at the Isabel Bader Theatre, Toronto, May 27, 2026.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thegreatconversation.ca/transcript/">
+  <meta property="og:image" content="https://thegreatconversation.ca/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thegreatconversation.ca/og-banner.jpg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    @font-face {
+      font-family: "PP Neue Montreal";
+      src: url("/PPNeueMontreal-Medium.otf") format("opentype");
+      font-weight: 400 600;
+      font-display: swap;
+    }
+    /* the section cards' typeface (Velvetyne, SIL Open Font License) */
+    @font-face {
+      font-family: "Le Murmure";
+      src: url("/fonts/le-murmure.otf") format("opentype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "BDO Grotesk";
+      src: url("/fonts/BDOGrotesk-DemiBold.otf") format("opentype");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    /* the home page's colours, grid and measures */
+    :root {
+      --blue: #0F2BEC;
+      --blue-deep: #0A1FB0;
+      --ink: #07070a;
+      --fg: #f6f6f8;
+      --cols: 30;
+      --cell: calc(100vw / var(--cols));
+      --grid: rgba(174,190,255,0.13);
+      --maxw: 1180px;
+      --pad: clamp(20px, 5vw, 72px);
+      --gap: clamp(40px, 6vw, 84px);
+      /* the reading column */
+      /* the reading column, after Asterisk: 750px of 18px text */
+      --col: 750px;
+      --beat: 36px; /* the space around pictures and headings */
+      /* what the page is painted in; it follows the section being read */
+      --bg: #07070a;
+      --line: rgba(255,255,255,0.18);
+      --line-strong: rgba(255,255,255,0.35);
+    }
+
+    /* The page is black for the opening, then the site's blue, then wanders through the blues,
+       violets and greens around it (each nudged toward the colour of its card in the slideshow),
+       and comes back to black at the end, so the colours run in a circle. Every change is a long,
+       soft gradient as you scroll, never a switch. All the stops are dark enough for white text. */
+    :root {
+      --c-black: #07070a;
+      --c-blue: #0F2BEC;
+      --c-navy: color-mix(in oklab, #07070a 38%, #0F2BEC);
+      --c-midnight: color-mix(in oklab, #07070a 62%, #1B1F9E);
+      /* the cards' colours, a little of each in the site's blue */
+      --c-sky: color-mix(in oklab, #0F2BEC 84%, #66A1FF);
+      --c-orange: color-mix(in oklab, #0F2BEC 84%, #FC4F16);
+      --c-red: color-mix(in oklab, #0F2BEC 84%, #C81D1D);
+      --c-yellow: color-mix(in oklab, #0F2BEC 84%, #F0B014);
+      /* and some neighbours of the blue, stronger */
+      --c-cerulean: color-mix(in oklab, #0F2BEC 64%, #2FA4F0);   /* a lighter, airier blue */
+      --c-violet: color-mix(in oklab, #0F2BEC 66%, #8B3DF2);     /* blue going purple */
+      --c-indigo: color-mix(in oklab, #07070a 22%, #3B1FC4);     /* deep blue-purple */
+      --c-jade: color-mix(in oklab, #0F2BEC 58%, #1FB58A);       /* blue going green */
+      --c-teal: color-mix(in oklab, #0F2BEC 66%, #1D9AAE);       /* between the two */
+      --c-ultra: color-mix(in oklab, #07070a 18%, #1626D6);      /* deep ultramarine */
+      --c-rose: color-mix(in oklab, #0F2BEC 70%, #E77FD9);       /* blue going pink */
+      --blend: 80vh;
+    }
+    .part[data-bg] { background: linear-gradient(in oklab to bottom, var(--from) 0, var(--to) var(--blend), var(--to) 100%); }
+    /* black to blue is the biggest step, so it's spread over nearly three screens: the opening's
+       last two screens lighten toward a navy, and Decentering the Device finishes the move to blue
+       before the pinned timescales arrive (their band is solid blue) */
+    .part[data-bg="black"] {
+      background: linear-gradient(in oklab to bottom, var(--c-black) 0, var(--c-black) calc(100% - 200vh), var(--c-navy) 100%);
+    }
+    #decentering-the-device {
+      background: linear-gradient(in oklab to bottom, var(--c-navy) 0, var(--c-blue) 45vh, var(--c-blue) 100%);
+    }
+    /* Cerulean lightens to its namesake */
+    #cerulean { --from: var(--c-blue); --to: var(--c-cerulean); }
+    /* the milieu goes violet, then warms toward the orange card as it ends */
+    #the-milieu-is-the-message {
+      background: linear-gradient(in oklab to bottom, var(--c-cerulean) 0, var(--c-violet) var(--blend), var(--c-violet) 55%, var(--c-orange) 100%);
+    }
+    /* the builders go red, then sink into indigo */
+    #the-builders-not-the-buildings {
+      background: linear-gradient(in oklab to bottom, var(--c-orange) 0, var(--c-red) var(--blend), var(--c-red) 50%, var(--c-indigo) 100%);
+    }
+    /* Tap In comes up out of the indigo into jade, then cools to teal */
+    #tap-in {
+      background: linear-gradient(in oklab to bottom, var(--c-indigo) 0, var(--c-jade) calc(var(--blend) * 1.25), var(--c-jade) 55%, var(--c-teal) 100%);
+    }
+    /* the leverage business warms slightly gold, then deepens to ultramarine */
+    #youre-in-the-leverage-business {
+      background: linear-gradient(in oklab to bottom, var(--c-teal) 0, var(--c-yellow) var(--blend), var(--c-yellow) 55%, var(--c-ultra) 100%);
+    }
+    /* the reprise blushes rose, passes back through violet, and goes down into the opening's black */
+    #historical-actors-reprise {
+      background: linear-gradient(in oklab to bottom, var(--c-ultra) 0, var(--c-rose) var(--blend), var(--c-violet) 40%, var(--c-midnight) 72%, var(--c-black) 92%, var(--c-black) 100%);
+    }
+    /* the end of the page carries on in the last section's colour: black, as at the start */
+    .end, body > footer { background: var(--c-black); }
+    @supports (width: round(up, 1px, 1px)) {
+      :root { --cell: round(up, calc(100vw / var(--cols)), 1px); }
+    }
+    @media (max-width: 699px) { :root { --cols: 15; } }
+
+    * { box-sizing: border-box; cursor: url('/cursor.svg') 28 28, auto; }
+    ::selection { background: #fff; color: var(--blue); }
+    ::-webkit-scrollbar { display: none; }
+    html { scrollbar-width: none; scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body { position: relative; overflow-x: hidden; }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+    }
+    a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    p { margin: 0; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+    /* text keeps to a narrow column down the middle; pictures run wider */
+    .col { max-width: calc(var(--col) + 2 * var(--pad)); }
+
+
+    /* ---------- HEADER: small and quiet, the home page's title in miniature ---------- */
+    .lec-head { padding-top: clamp(28px, 5vh, 56px); }
+    .lec-title {
+      margin: 0;
+      font-weight: 600;
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      line-height: 0.859;
+      letter-spacing: -0.029em;
+    }
+    .lec-title a { text-decoration: none; }
+    .lec-title span { display: block; }
+    .head-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 22px;
+      margin-top: clamp(14px, 2vw, 20px);
+      font-size: clamp(0.86rem, 1.1vw, 0.95rem);
+      letter-spacing: -0.01em;
+    }
+    .listen { display: contents; }
+    .listen a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+    .listen a:hover { text-decoration: underline; }
+    .listen svg { width: 15px; height: 15px; flex: none; }
+
+    /* ---------- THE TEXT ---------- */
+    /* flow-root keeps the last picture's spacing inside its section, so no gap opens between them */
+    .part { padding-top: calc(var(--beat) * 2); display: flow-root; }
+
+    /* ---------- SECTION CARDS (the slideshow's chapter titles) ---------- */
+    .part:has(> .card) { padding-top: 0; }
+    .card {
+      position: relative;
+      z-index: 1;
+      padding: calc(var(--beat) * 3) var(--pad) calc(var(--beat) * 1.75);
+      text-align: center;
+    }
+    .card h2 {
+      margin: 0;
+      font-family: "Le Murmure", "PP Neue Montreal", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: #fff;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+      text-wrap: balance;
+      /* the slides set it a touch narrower and heavier than the font comes: measured off the cards */
+      -webkit-text-stroke: 0.011em #fff;
+      transform: scaleX(0.893);
+    }
+
+    /* ---------- EPIGRAPHS: as at the head of a book chapter ---------- */
+    /* the quotes follow straight on from the title */
+    .lec-head + main > .part:first-child { padding-top: 0; }
+    .epigraphs { padding-top: clamp(28px, 3.6vw, 44px); }
+    .epi { margin: 0; }
+    .epi + .epi { margin-top: 24px; }
+    .epi p {
+      /* the site's typeface, slanted: there's no italic cut of it, so the browser leans the Medium */
+      font-style: italic;
+      font-synthesis: style;
+      font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+      line-height: 1.46;
+      letter-spacing: -0.012em;
+    }
+    .epi footer {
+      margin-top: 0.45em;
+      text-align: right;
+      font-size: clamp(0.9rem, 1.1vw, 1rem);
+      letter-spacing: -0.01em;
+    }
+    .epigraphs + .prose { padding-top: calc(var(--beat) * 1.5); }
+
+    .prose p {
+      font-size: clamp(1.05rem, 1.25vw, 1.125rem);
+      line-height: 1.5;
+      letter-spacing: -0.012em;
+    }
+    .prose p + p { margin-top: 1em; }
+    /* the cold open, a step up, like a magazine's standfirst */
+    .prose .opening {
+      font-size: clamp(1.4rem, 2.35vw, 2.08rem);
+      line-height: 1.251;
+      letter-spacing: -0.022em;
+    }
+    .prose .opening + p { margin-top: var(--beat); }
+
+    /* ---------- PICTURES BETWEEN PARAGRAPHS ---------- */
+    /* pictures run a touch narrower than the text, centred under it */
+    :root { --figw: calc(var(--col) * 0.9); }
+    .fig {
+      margin: var(--beat) auto;
+      max-width: calc(var(--figw) + 2 * var(--pad));
+    }
+    /* slides sit a little narrower than the text, centred on it */
+    .fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--blue-deep);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+
+
+    /* a picture set smaller, centred on the column */
+    .fig.small { max-width: calc(var(--col) * 0.56 + 2 * var(--pad)); }
+    .fig.small.mid { max-width: calc(var(--col) * 0.72 + 2 * var(--pad)); }
+
+    /* ---------- PICTURES SET ON THE PAGE ITSELF ---------- */
+    .fig figure { margin: 0; }
+    .fig figcaption {
+      margin-top: 10px;
+      color: rgba(246, 246, 248, 0.8);
+      font-size: clamp(0.85rem, 1vw, 0.95rem);
+      line-height: 1.356;
+      letter-spacing: -0.01em;
+    }
+    .fig .row3 img, .fig .grid2 img, .fig .pair img { box-shadow: none; }
+    /* three portraits in a row */
+    .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.6vw, 16px); }
+    .row3 img { aspect-ratio: 3 / 4; height: auto; object-fit: cover; }
+    /* four photographs, two by two */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 22px) clamp(10px, 1.6vw, 16px); }
+    .grid2 img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+    /* two photographs side by side, half and half */
+    .pair { display: flex; gap: clamp(10px, 1.6vw, 16px); align-items: flex-start; }
+    .pair figure { flex: 1; min-width: 0; }
+    /* each takes half the width, cropped to the same shape */
+    .pair img { aspect-ratio: 5 / 4; height: auto; object-fit: cover; filter: grayscale(1) sepia(0.45); }
+    /* a composition of several pictures, placed as on the slide */
+    .bauhaus { position: relative; aspect-ratio: 1.9; }
+    .bauhaus img { position: absolute; object-fit: cover; box-shadow: none; }
+    /* the technology diagram, drawn live: the type and circle are the page's own */
+    .tech { position: relative; aspect-ratio: 16 / 9; }
+    .tech svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .tech text { fill: var(--fg); font-family: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif; font-weight: 600; text-anchor: middle; letter-spacing: -0.01em; }
+    .tech circle { fill: none; stroke: var(--fg); stroke-width: 2; }
+    .fig .tech img { position: absolute; height: auto; background: none; box-shadow: none; }
+
+    /* pictures side by side at one height: each figure's share of the width is its picture's
+       width-to-height ratio, given as --a */
+    .row { display: flex; gap: clamp(10px, 1.6vw, 16px); align-items: flex-start; }
+    .row + .row { margin-top: clamp(10px, 1.6vw, 16px); }
+    .row figure, .row > img { flex: var(--a, 1) 1 0; min-width: 0; }
+    .fig .row img { box-shadow: none; }
+
+    /* the bookshelf, tiled edge to edge as on the slide, every cover shown whole: each row is
+       scaled so its covers, at one height, exactly fill the width (each takes its share by its shape, --a) */
+    .bookshelf { box-shadow: 0 30px 80px rgba(0,0,0,0.25); }
+    .shelf-row { display: flex; }
+    .fig .bookshelf img { flex: var(--a) 1 0; min-width: 0; width: 100%; height: auto; display: block; box-shadow: none; background: none; }
+
+    /* "From Jim Chamberlin to Vien and Lieu Huynh": each line under its pair of pictures */
+    .lineage { margin: calc(var(--beat) * 1.5) auto; }
+    .lineage > div + div { margin-top: calc(var(--beat) * 1.5); }
+    .lineage .pics { display: flex; justify-content: center; gap: clamp(8px, 1.4vw, 14px); }
+    .lineage .pics > * { position: relative; display: block; flex: none; }
+    /* on a narrow screen the pictures in a pair may give up a little width, trimmed at the edges */
+    .lineage .pics > img { flex: 0 1 auto; min-width: 0; }
+    .fig .lineage img, .lineage img {
+      display: block;
+      height: clamp(120px, 22vw, 225px);
+      width: auto;
+      object-fit: cover;
+      background: none;
+      box-shadow: none;
+    }
+    /* a portrait with its institution's wordmark: square like the logo beside it, the mark in white
+       in the lower corner over a soft shadow */
+    .lineage .badge { overflow: hidden; }
+    .lineage .badge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7,7,10,0.62) 0, rgba(7,7,10,0.18) 32%, transparent 52%);
+      pointer-events: none;
+    }
+    .fig .lineage .badge > img:first-child { aspect-ratio: 1 / 1; object-position: 50% 18%; }
+    .fig .lineage img.logo {
+      position: absolute;
+      z-index: 1;
+      left: 8%;
+      bottom: 8%;
+      width: 38%;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+    .lineage p {
+      margin-top: 14px;
+      text-align: center;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      line-height: 1.251;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    /* ---------- A FILM CLIP, as on the home page ---------- */
+    .embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+    .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* ---------- THE SEVEN TIMESCALES, STACKED (later on) ---------- */
+    .stack-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--ink);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+    .stack-base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stack-leaf { position: absolute; }
+    .stack-leaf img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ---------- THE SEVEN TIMESCALES, NESTED ----------
+       A frame holds the photographs on top of one another. As you scroll, the one in front
+       shrinks into the bottom-left corner and the next (wider) timescale is revealed behind it,
+       as on the slides, until all seven sit nested in the corner: Powers of Ten, in time. */
+    .nest { position: relative; z-index: 1; margin: var(--beat) 0; }
+    .nest-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--ink);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+    .nest-ph {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: 0 100%;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .nest-scale {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 8px;
+      font-size: clamp(0.8rem, 1vw, 0.95rem);
+    }
+    .nest-scale button {
+      font: inherit;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      background: none;
+      border: 0;
+      padding: 3px 6px;
+      margin: 0 -6px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .nest-scale button:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .nest-scale button[aria-current="step"] { background: var(--fg); color: var(--c-blue); text-decoration: none; }
+    .nest-steps { margin-top: 22px; }
+    @media (max-width: 699px) { .nest-scale { justify-content: flex-start; column-gap: 18px; } }
+
+    /* With the script running, the picture pins to the top of the screen and the paragraphs
+       scroll up beneath it at half speed, so each new photo has time to arrive as its paragraph
+       does. The pinned band carries the page's colour and grid, so text passes out of sight under it. */
+    .nest.on { margin: var(--beat) 0 0; }
+    .nest.on .nest-steps { will-change: transform; }
+    .nest.on .nest-stage {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: clamp(14px, 3vh, 30px) 0 16px;
+      background-color: var(--c-blue);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+    }
+    /* a soft edge where the text slips under */
+    .nest.on .nest-stage::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 40px;
+      background: linear-gradient(var(--c-blue), transparent);
+      pointer-events: none;
+    }
+    /* the pinned picture takes at most about half the screen's height, leaving the rest for the text */
+    .nest.on .nest-inner { max-width: calc(min(var(--col), 38svh * 16 / 9) + 2 * var(--pad)); }
+    .nest.on .nest-steps { margin-top: 28px; }
+    .nest.on + .prose { margin-top: 1em; }
+
+    /* ---------- CONTINUE TO Q&A ---------- */
+    /* the button follows straight on from the lecture's last lines */
+    .closing-lines { margin-top: calc(var(--beat) * 1.5); }
+    /* the last lines a little under the opening's size */
+    .prose.closing-lines .opening { font-size: clamp(1.28rem, 2vw, 1.78rem); }
+    .prose .opening + .opening { margin-top: 0.6em; }
+    .qa-cta { display: flex; justify-content: center; padding-top: calc(var(--beat) * 1.5); }
+    /* the arrow nudges downward now and then, an invitation to carry on */
+    @keyframes nudge {
+      0%, 72%, 100% { transform: none; }
+      80% { transform: translateY(4px); }
+      88% { transform: translateY(0); }
+      94% { transform: translateY(2px); }
+    }
+    .qa-btn svg { animation: nudge 3.2s ease-in-out 1.5s infinite; }
+    @media (prefers-reduced-motion: reduce) { .qa-btn svg { animation: none; } }
+    .vbtn {
+      font: inherit;
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      background: rgba(7,7,10,0.55);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s ease, color 0.2s ease, opacity 0.4s ease;
+    }
+    .vbtn:hover { background: var(--fg); color: var(--ink); }
+    .vbtn svg { width: 16px; height: 16px; flex: none; }
+    /* Continue to Q&A: one movement. The Q&A opens, its photos rise and brighten as it does, the
+       button's place folds away above it, and the page glides down, all on the same curve. */
+    :root { --unfurl: 1.3s; --unfurl-ease: cubic-bezier(0.65, 0, 0.35, 1); }
+    .qa-btn[aria-expanded="true"] { opacity: 0; pointer-events: none; }
+    .end { transition: padding-bottom var(--unfurl) var(--unfurl-ease); }
+    .end.done { padding-bottom: 0; }
+    .qa-cta-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--unfurl) var(--unfurl-ease); }
+    .qa-cta-inner { min-height: 0; overflow: hidden; }
+    .end.done .qa-cta-fold { grid-template-rows: 0fr; }
+
+    /* the Q&A unfurls below the lecture when asked for; without the script it simply shows */
+    /* the Q&A comes back from the lecture's closing black to blue, as the opening does: black behind
+       the photographs, then lightening through navy to blue over the first screen and a half of
+       the conversation. From there it drifts twice, slowly: into violet around the middle, then
+       down to a deep ultramarine by the end, which the footer takes up once it's open. */
+    #qa {
+      --photos-end: calc(var(--beat) * 2 + clamp(270px, 30vw, 430px));
+      background: linear-gradient(in oklab to bottom, var(--c-black) 0, var(--c-black) var(--photos-end),
+        var(--c-navy) calc(var(--photos-end) + 90vh), var(--c-blue) calc(var(--photos-end) + 150vh),
+        var(--c-blue) 25%, var(--c-violet) 50%, var(--c-violet) 58%, var(--c-ultra) 88%, var(--c-ultra) 100%);
+    }
+    body > footer { transition: background-color var(--unfurl) var(--unfurl-ease); }
+    body:has(#qa.open) > footer, html:not(.js) body > footer { background: var(--c-ultra); }
+    .js .qa-fold {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--unfurl) var(--unfurl-ease);
+    }
+    .js .qa-fold.open { grid-template-rows: 1fr; }
+    .qa-fold > .qa-inner { min-height: 0; overflow: hidden; }
+    .js .qa-fold .qa-body > * {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity calc(var(--unfurl) * 0.8) ease-out, transform var(--unfurl) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js .qa-fold.open .qa-body > * { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .qa-fold, .js .qa-fold .qa-body > *, .qa-cta-fold, .end { transition: none; }
+    }
+    .qa-body { padding: calc(var(--beat) * 2) 0 var(--gap); }
+
+    /* the Q&A, as a transcript: each speaker's turn set apart, their name leading it */
+    /* the section's title, as the lecture's section cards, under the photographs */
+    .qa-body .card { padding-top: calc(var(--beat) * 2.25); }
+    .qa-text .turn + .turn { margin-top: 2.2em; }
+    /* Each speaker's name heads their turn in the section cards' typeface, like a cue in a play
+       script. On a wide screen it hangs in the margin to the left of the text, level with the
+       first line, so the words themselves run on undisturbed; on narrower ones it sits above. */
+    .qa-text .who {
+      font-family: "Le Murmure", "PP Neue Montreal", sans-serif;
+      text-transform: uppercase;
+      font-size: clamp(1.5rem, 2.1vw, 1.8rem);
+      line-height: 1.043;
+      letter-spacing: 0.02em;
+      -webkit-text-stroke: 0.014em currentColor;
+      margin-bottom: 0.4em;
+    }
+    /* someone from the audience asking: their name in a light tint of the brand's aqua, their question a size up
+       and in a pale wash of the same aqua, so it stays crisp on blue; the panel's answers in white */
+    .qa-text .turn { --ts: clamp(1.05rem, 1.25vw, 1.125rem); }
+    .qa-text .asks { --ts: clamp(1.18rem, 1.42vw, 1.28rem); }
+    .qa-text .asks .who { color: #A0E8EA; }
+    .qa-text .asks p { font-size: var(--ts); color: #D2F5F6; }
+    @media (min-width: 1100px) {
+      .qa-text .turn { position: relative; }
+      .qa-text .who {
+        position: absolute;
+        right: calc(100% + clamp(28px, 2.6vw, 44px));
+        /* tops of the capitals level with the first line's: the text's capitals start 0.396 of its
+           size below the top of its line; Le Murmure's start 0.033 of its size above (measured) */
+        top: calc(0.396 * var(--ts) + 0.033em);
+        margin: 0;
+        text-align: right;
+        white-space: nowrap;
+      }
+    }
+
+    /* ---------- FILMSTRIP, as on the home page (drifts slowly sideways, loops, every photo at its own shape) ---------- */
+    .strip {
+      --edge: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
+      --sh: clamp(270px, 30vw, 430px);
+      position: relative;
+      z-index: 1;
+    }
+    .strip-track {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      outline: none;
+    }
+    .strip-track::-webkit-scrollbar { display: none; }
+    .strip-track.dragging { cursor: grabbing; }
+    .strip-track img {
+      flex: none;
+      height: var(--sh);
+      width: auto;
+      display: block;
+      background: var(--blue-deep);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .end { padding-bottom: var(--gap); }
+    body > footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 22px var(--pad);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: clamp(0.8rem, 1.5vw, 0.98rem);
+      letter-spacing: -0.01em;
+    }
+    .footer-inner a { text-decoration: none; }
+  </style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+
+  <header class="wrap col lec-head" data-bg="black">
+    <h1 class="lec-title"><a href="/"><span>The</span><span>Great</span><span>Conversation</span></a></h1>
+    <div class="head-meta">
+      <p class="meta">May 27, 2026</p>
+      <p class="listen">
+        <a href="https://www.youtube.com/live/FgXKsetK1M4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
+          Watch on YouTube
+        </a>
+        <!-- TODO: replace href with the Spotify link (same as the home page) -->
+        <a href="#" target="_blank" rel="noopener" data-placeholder="spotify">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5 15.9a.7.7 0 0 1-.9.2c-2.6-1.6-5.8-1.9-9.6-1a.7.7 0 1 1-.3-1.3c4.2-1 7.7-.6 10.6 1.2.3.2.4.6.2.9zm1.3-3a.9.9 0 0 1-1.2.3c-2.9-1.8-7.4-2.3-10.9-1.3a.9.9 0 1 1-.5-1.7c4-1.2 9-.6 12.3 1.5.4.3.6.8.3 1.2zm.1-3.1C14.9 8.7 9.1 8.5 5.7 9.5a1 1 0 1 1-.6-2c3.9-1.2 10.3-1 14.3 1.4a1 1 0 0 1-1 1.9z"/></svg>
+          Listen on Spotify
+        </a>
+      </p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ EPIGRAPHS AND OPENING (on black, until the first section card) ============ -->
+    <section class="part" data-bg="black">
+      <div class="wrap col epigraphs">
+        <blockquote class="epi">
+          <p>“Practical people who believe themselves to be quite exempt from any intellectual influence are usually the slaves of some defunct economist. Madmen in authority, who hear voices in the air, are distilling their frenzy from some academic scribbler of a few years back.”</p>
+          <footer>— John Maynard Keynes, 1936</footer>
+        </blockquote>
+
+        <blockquote class="epi">
+          <p>“Technology is not the sum of the artifacts, of the wheels and gears, of the rails and electronic transmitters. Technology is a system. It entails far more than its individual material components. Technology involves organization, procedures, symbols, new words, equations, and most of all, a mindset.”</p>
+          <footer>— Ursula Franklin, 1989</footer>
+        </blockquote>
+
+        <blockquote class="epi">
+          <p>“I get a ring and I bring it home like I’m Cory Jo.”</p>
+          <footer>— Drake, 2015</footer>
+        </blockquote>
+      </div>
+
+      <div class="wrap col prose">
+        <p class="opening">The word “computer” used to refer to a career: a person who computes for a living. For centuries, people sat in cramped rooms, arranged in rows, computing numbers at industrial scale until their hands cramped. Today, “computer” refers only to the device, not the person. What would it mean to see our tools as the people behind them?</p>
+
+        <p>Hello everyone. My name is Matthew Jordan. Many of you might know me as maybe a rivers and ravines influencer of the city of Toronto. But today I come to you in a different capacity, as a historian of technology. I’ve been studying the history of technology on and off for the last 10 years, leading organizations and teaching classes to help people think more deeply about our relationship with technology.</p>
+
+        <p>In all of these settings, the questions I’m interested in have been easy to state, but difficult to answer. Questions like: what is technology? How does technology shape the course of human history? And what is our role as Canadian technologists here in Toronto and around the world?</p>
+
+        <p>My concern, and the reason I’ve convened us all here today, is that I think we are collectively failing to address these questions with the time and thoughtfulness that they deserve. We are at risk of something called technological somnambulism, sleepwalking towards a future that none of us have consented to.</p>
+
+        <p>What would it take to awaken from our collective slumber and chart the course to the future, rather than feeling that the future is something that is happening to us?</p>
+
+        <p>I believe deeply that studying history is one of the best tools we have for feeling that we are in control of our future. When you study the past, you realize that things happen because people made them happen, and they could have happened very differently. The future is not predetermined. It’s what we make it. The faster the world moves forward, the more important it becomes to remember eternal truths. Today, I want to share some ideas that I’m hoping you can keep with you for the rest of your life as you think about technology.</p>
+
+        <p>Whatever the cure for our technological somnambulism is, it must involve dialogue. Across disciplines, across geographies, and across ideologies. Today, you have the chance to meet the people you most need to be in conversation with if we are to break our silos and think new kinds of thoughts. As I look around this room I see writers, journalists, engineers, policy leaders, entrepreneurs, scientists, artists, and historians. There are also dozens of people tuning in from home: 10 watch parties around the world, in 10 different cities, on five different continents, many among them Canadians living abroad.</p>
+
+        <p>So before I begin this lecture, I want to invite you to take a moment to look around this room, introduce yourself to the people sitting around you, and take a couple moments to meet someone new.</p>
+
+        <p>I also want to take this opportunity to call into the room some Torontonians you will not have the chance to meet this evening, but whose voices are just as important as the people physically present. We are not the first people to speak about these topics. We are preceded by people like Harold Innis, who studied the way that different physical materials like papyrus and stone tablets shape the course of political systems. People like Marshall McLuhan, who argued that the medium is the message. And people like Ursula Franklin, a metallurgist and commentator on technology who, almost exactly 40 years to this day, gave the Massey lectures on this exact same topic in a theater just like this one.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="row3">
+          <figure><img src="img/innis.jpg" width="600" height="911" alt="Harold Innis" loading="lazy" style="object-position:32.4% 0"><figcaption>Harold Innis</figcaption></figure>
+          <figure><img src="img/mcluhan.jpg" width="736" height="1055" alt="Marshall McLuhan" loading="lazy" style="object-position:43% 0"><figcaption>Marshall McLuhan</figcaption></figure>
+          <figure><img src="img/franklin.jpg" width="800" height="533" alt="Ursula Franklin" loading="lazy" style="object-position:62.2% 0"><figcaption>Ursula Franklin</figcaption></figure>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>Tonight is just the latest entry in a conversation about technology that has been taking place in our city for a century. We look to these predecessors not reverentially, but as peers and conversation partners. We are not different from the people whose names I just cited. They are our partners in the great conversation, with each other and with the past.</p>
+
+        <p>I’m very honored that you’re all here. Thank you for joining us. Now, let’s begin.</p>
+      </div>
+    </section>
+
+    <!-- ============ DECENTERING THE DEVICE ============ -->
+    <section class="part" id="decentering-the-device" data-bg="blue">
+      <div class="card"><h2>Decentering the Device</h2></div>
+
+      <div class="wrap col prose">
+        <p>What do you think of when you think about a computer? What is a computer at the most fundamental level?</p>
+
+        <p>I’m going to take us through a little exercise to think about this question. We’re going to ask: what is a computer at the moment you purchase it? What is it a month before that? A year before that? Five years before that? 50 years before that? 200 years before that? Let’s begin.</p>
+      </div>
+
+      <!-- The seven timescales, zooming out as you scroll: each photograph shrinks into the
+           bottom-left corner of the next, as on the slides, until all seven are nested. -->
+      <div class="nest" data-nest>
+        <div class="nest-stage">
+          <div class="wrap col nest-inner">
+            <div class="nest-frame" role="img" aria-label="Seven photographs of the computer at widening timescales, each nested in the corner of the next: an Apple Store, a container ship at sea, an executive on stage, engineers at a chipmaking machine, women at calculating machines, a model of a Turing machine, and a Victorian factory floor">
+              <img class="nest-ph" src="img/nest-1-1-week.jpg" width="1600" height="900" alt="" draggable="false">
+              <img class="nest-ph" src="img/nest-2-1-month.jpg" width="1600" height="900" alt="" loading="lazy" draggable="false">
+              <img class="nest-ph" src="img/nest-3-1-year.jpg" width="1600" height="900" alt="" loading="lazy" draggable="false">
+              <img class="nest-ph" src="img/nest-4-10-years.jpg" width="1600" height="900" alt="" loading="lazy" draggable="false">
+              <img class="nest-ph" src="img/nest-5-50-years.jpg" width="1600" height="900" alt="" loading="lazy" draggable="false">
+              <img class="nest-ph" src="img/nest-6-100-years.jpg" width="1600" height="900" alt="" loading="lazy" draggable="false">
+              <img class="nest-ph" src="img/nest-7-200-years.jpg" width="1600" height="900" alt="" loading="lazy" draggable="false">
+            </div>
+            <ol class="nest-scale" aria-label="Timescale">
+              <li><button type="button" data-go="0">1 week</button></li>
+              <li><button type="button" data-go="1">1 month</button></li>
+              <li><button type="button" data-go="2">1 year</button></li>
+              <li><button type="button" data-go="3">10 years</button></li>
+              <li><button type="button" data-go="4">50 years</button></li>
+              <li><button type="button" data-go="5">100 years</button></li>
+              <li><button type="button" data-go="6">200 years</button></li>
+            </ol>
+          </div>
+        </div>
+        <div class="wrap col nest-steps prose">
+          <p data-step="0">At the one-week scale, a computer is a retail good. It gets placed in a store, and then you purchase it, and you’ve made a transaction. It is about doing business and commerce.</p>
+          <p data-step="1">At the one-month scale, a computer is being assembled by a global supply chain. People are putting CPUs and RAMs on a motherboard. They’re putting it aboard a ship, and it ends up in the store you bought it from.</p>
+          <p data-step="2">At the one-year scale, the computer is the output of a corporate roadmap. Executives, industrial designers, software engineers, marketing people are coordinating to outpace their competitors and win the market.</p>
+          <p data-step="3">At the 10-year scale, the computer is the end result of processes in scientific and industrial research: Semiconductor physics, photolithography, material science, battery chemistry. The people involved have PhDs, and they’re doing research that over long scales of time end up in a device that you might own.</p>
+          <p data-step="4">At the 50-year scale, the computer has moved from a tool of military operation to business administration to government to the back office to mass consumer ubiquity.</p>
+          <p data-step="5">At the 100-year timescale, we can think of the computer as the etching into material of the rules of mathematical logic. The people involved are people like Alan Turing, Claude Shannon, and John von Neumann. It is taking the rules of logic and math and making them material into a machine.</p>
+          <p data-step="6">What about at the 200-year timescale? Now, this is where it gets good. At the 200-year timescale, a computer is the end result of a process that has been running since the Industrial Revolution: the transformation of the world into something mechanical and quantified. The Industrial Revolution required precision, specialization of roles, and a dramatic expansion of logistics and administration. To meet this challenge, the world got divided into grids, tabulated on punch cards, notated in spreadsheets, and managed on org charts.</p>
+        </div>
+      </div>
+
+      <div class="wrap col prose">
+        <p>On this view, the computer is part of a much broader transformation that includes actuarial tables, machine interchangeable parts, the metric system, time zones, and bureaucracy itself.</p>
+
+        <p>Let’s take a step back. I want to note that when we talk about technology and its impacts on the world, we often start at the one- to five-year timescale. We talk about companies, we talk about their devices, and then even later than that, we talk about what happens once the device is in your house, how it affects the users.</p>
+
+        <p>I want to contend that if we are going to become the kinds of people who can wake up from our technological somnambulism, or the kinds of people who ourselves are going to shape the world using technology, we must consider each of these timescales in turn.</p>
+
+        <p>I would argue that the device itself, the physical computer that’s in your house right now, is the end point or the output of a much bigger process. It’s the end result of making the world mechanized and quantified, of the training of engineers and scientists, of corporate research, of global supply chains.</p>
+      </div>
+
+      <!-- The same seven photographs the other way round: each newer timescale laid over the older
+           one, flush right, as on the slide. -->
+      <figure class="wrap fig">
+        <div class="stack-frame" data-stack role="img" aria-label="The seven timescale photographs stacked, from the Victorian factory at the back to the Apple Store at the front">
+          <img class="stack-base" src="img/nest-7-200-years.jpg" alt="" loading="lazy">
+          <div class="stack-leaf" style="left:10.104%;top:5%;width:89.896%;height:90%"><img src="img/nest-6-100-years.jpg" alt="" loading="lazy"></div>
+          <div class="stack-leaf" style="left:24.375%;top:10%;width:75.625%;height:75.556%"><img src="img/nest-5-50-years.jpg" alt="" loading="lazy"></div>
+          <div class="stack-leaf" style="left:40.938%;top:19.63%;width:59.063%;height:59.074%"><img src="img/nest-4-10-years.jpg" alt="" loading="lazy"></div>
+          <div class="stack-leaf" style="left:59.063%;top:28.889%;width:40.938%;height:40.926%"><img src="img/nest-3-1-year.jpg" alt="" loading="lazy"></div>
+          <div class="stack-leaf" style="left:76.354%;top:38.333%;width:23.646%;height:23.333%"><img src="img/nest-2-1-month.jpg" alt="" loading="lazy"></div>
+          <div class="stack-leaf" style="left:89.271%;top:44.63%;width:10.729%;height:10.741%"><img src="img/nest-1-1-week.jpg" alt="" loading="lazy"></div>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>A lot of people talk about the social impacts of technology, and that’s very important. But seen this way, what becomes more interesting is how the world is transformed before the technology arrives, what Ursula Franklin called “the real world of technology” in her Massey lecture of the same name 40 years ago.</p>
+
+        <p>The computer can have no impact in a world that isn’t already prepared to have mechanized bureaucracy. TikTok cannot make us lonely in a world whose civic institutions and opportunities for a community have not already been hollowed out.</p>
+
+        <p>We blame the tool, but really the tool is just the visible villain, making actual a process that long precedes its existence. These tools don’t operate in a vacuum.</p>
+
+        <p>So, in other words, the impact of a given technology happens twice. First, in the changes to the world that beget that technology in the first place, and second, in the consequences after its creation. But it is usually the case that by the time the device shows up, most of the important changes have already happened.</p>
+
+        <p>That is going to be the focus of the rest of our time today. We’re going to be studying history because the most relevant impacts of a technology are the ones that happen before it reaches your desk. That’s why I say we’ve been telling the story of technology backwards.</p>
+
+        <p>I want to propose that we disentangle several different things we are talking about when we use the word “technology”. The word right now is heavily overloaded and doing too many things. So, I want to separate the word into three different concepts.</p>
+
+        <p>First is technique. This is skills, craft, knowledge, and abilities. When you work on a device, when you’re operating a Raspberry Pi, when you go to school for engineering, you are learning technique. The expertise of the technologist is often about their technique, their capacity to create new kinds of devices. Whittling, mathematics, cooking—this is all technique.</p>
+
+        <p>Second is institutions, which are just really arrangements of people. The factory is an institution, a new arrangement of people. The mechanization of the census into a big bureaucracy is an institution. The hacker house, that is an institution.</p>
+
+        <p>And finally, culture. Culture is how we know collectively which kinds of institutions and techniques are worth pursuing at all. Culture is our shared set of beliefs about the world and our shared vision for what the future could be, as articulated in conversation, in novels, in films, and elsewhere.</p>
+
+        <p>The tools of technology—the devices themselves—are best thought of as the outputs of technique, institutions, and culture.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="tech" role="img" aria-label="Technology, drawn as a circle holding technique, culture and institutions, with an iPhone, a vaccine, a rocket and a jet around it">
+          <svg viewBox="0 0 960 540" aria-hidden="true">
+            <text x="480.5" y="84.5" font-size="54">Technology</text>
+            <circle cx="479.75" cy="317.75" r="184" />
+            <text x="480.5" y="258.5" font-size="26.5">Technique</text>
+            <text x="402.5" y="374.5" font-size="26.5">Culture</text>
+            <text x="558.5" y="374.5" font-size="26.5">Institutions</text>
+          </svg>
+          <img src="img/tech-iphone.png" alt="" loading="lazy" style="left:17.042%;top:20.889%;width:15.625%">
+          <img src="img/tech-vaccine.png" alt="" loading="lazy" style="left:62.042%;top:20.667%;width:19.708%">
+          <img src="img/tech-rocket.png" alt="" loading="lazy" style="left:56.375%;top:53.778%;width:25.958%">
+          <img src="img/tech-jet.png" alt="" loading="lazy" style="left:12.292%;top:53.111%;width:35.292%">
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>If you take nothing else from this lecture, let it be this. Technology is three things at once. It’s technical knowledge, passed face-to-face. It’s the institutional arrangements of people. And it’s culture.</p>
+
+        <p>The tool is like a snapshot of this process. A milestone in the training of scientists and manufacturers. A kind of gift you get along the way for creating the social processes that give you these kinds of people.</p>
+      </div>
+    </section>
+
+    <!-- ============ CERULEAN ============ -->
+    <section class="part" id="cerulean" data-bg="sky">
+      <div class="card"><h2>Cerulean</h2></div>
+
+      <div class="wrap col prose">
+        <p>If our discussions about technology are going to de-center the tools themselves and instead center people, how do we begin? Well, we have to ask: how do ideas about how the world should be, new arrangements of people, and new techniques emerge? Where do they come from? And the answer is conversation.</p>
+
+        <p>People in dialogue with each other, face-to-face in rooms, making sense of the world together. Ideas come from people. Even ideas that we think of as being our own usually have been influenced by people in the past, whose conversations we cannot hear, but whose impact lives on.</p>
+
+        <p>You don’t need to take my word for it. Someone who has spoken on this matter with far more authority than I have—someone I think of as having the definitive statement in the question of how voices from the past influence us in the present—is the great Meryl Streep playing Miranda Priestly in <i>The Devil Wears Prada</i>. Roll the clip.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/-rDTRuCOs9g?start=51&amp;rel=0"
+                  title="The Devil Wears Prada: the cerulean sweater scene"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>When we come into the world, we are all like Anne Hathaway’s character, Andy. We have no context for all this “stuff”. But the goal is to end up like Miranda Priestly: an expert, well-versed in greatness and clearly part of creating it herself. Miranda Priestly is aware of her influences. She knows that her ideas and the ideas around her do not emerge in a vacuum. And while Andy is “blithely unaware” of the influences behind her sweater, Miranda knows that every choice that she makes is the product of a dialogue taking place through the medium of clothing stretching back decades or centuries that culminated in this moment.</p>
+
+        <p>As we move through our lives, we should try every day to become more like Miranda Priestly.</p>
+      </div>
+    </section>
+
+    <!-- ============ THE MILIEU IS THE MESSAGE ============ -->
+    <section class="part" id="the-milieu-is-the-message" data-bg="orange">
+      <div class="card"><h2>The Milieu Is the Message</h2></div>
+
+      <div class="wrap col prose">
+        <p>Throughout history, it is often small groups of highly motivated, tightly bound people in high trust groups with no respect for disciplinary boundaries who generate new ideas and artistic forms that tend to spread worldwide. Groups like the Bloomsbury Group, Effective Altruism, the Vienna Circle, Socratica.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="grid2">
+          <figure><img src="img/bloomsbury.jpg" width="1024" height="737" alt="The Bloomsbury Group" loading="lazy" style="object-position:50% 12.3%"><figcaption>The Bloomsbury Group</figcaption></figure>
+          <figure><img src="img/effective-altruism.jpg" width="1600" height="800" alt="Effective Altruism" loading="lazy" style="object-position:50% 98.4%"><figcaption>Effective Altruism</figcaption></figure>
+          <figure><img src="img/vienna-circle.jpg" width="240" height="204" alt="The Vienna Circle" loading="lazy" style="object-position:50% 15.1%"><figcaption>The Vienna Circle</figcaption></figure>
+          <figure><img src="img/socratica.jpg" width="1600" height="932" alt="Socratica" loading="lazy" style="object-position:50% 41.9%"><figcaption>Socratica</figcaption></figure>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>Real magic happens when people gather in a milieu and commit to a shared intellectual life. And there’s a word for what is happening here, a scene. Instead of simply facing out towards the world, people in scenes point inward, directing their energy to creating things for the scene itself.</p>
+
+        <p>I want to speak at length about one example: the Vienna Circle. The Vienna Circle was a small group of philosophers, scientists, and mathematicians who met on Thursday nights in a cramped seminar room in cafes in 1920s Vienna. The host was Moritz Schlick, a Prussian-born physicist turned philosopher.</p>
+
+        <p>To give you a sense of the kinds of things that this group did, they would read Ludwig Wittgenstein’s <i>Tractatus Logico-Philosophicus</i> while Wittgenstein himself just kind of stood in the corner watching. The group was unified by the belief that philosophy could be made more rigorous and empirical using the rules of mathematics and logic. They believed in the unity of all of science and the possibility of systematizing knowledge. They wrote manifestos. They married each other’s relatives. They had affairs. They wrote and edited each other’s manuscripts. And they fled government persecution together. The project of logical empiricism was quite literally life or death.</p>
+
+        <p>These are the stakes at play when you are pushing the frontier of knowledge. This is what it means to be a collaborative circle, a scene together in a milieu.</p>
+
+        <p>The influence of the Vienna Circle has been extraordinary. They had an intimate relationship with the Bauhaus, the revolutionary German school of art and architecture, whose approach to design is so ubiquitous and so omnipresent that it’s hard to imagine that it needed to be invented at all. People and ideas flowed freely.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="bauhaus" role="img" aria-label="The Bauhaus: a Wassily chair, the poster for the 1923 exhibition, and the school building at Dessau">
+          <img src="img/bauhaus-chair.jpg" alt="" loading="lazy" style="left:0;top:0;width:36.8%;height:42%;object-position:50% 67.4%">
+          <img src="img/bauhaus-poster.jpg" alt="" loading="lazy" style="left:0;top:45.4%;width:36.8%;height:54.6%;object-position:50% 100%">
+          <img src="img/bauhaus-dessau.jpg" alt="" loading="lazy" style="left:38.6%;top:0;width:61.4%;height:100%;object-position:0% 50%">
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>Wittgenstein, for instance, worked with his sister to design a house in the modernist style. His two pursuits, architecture and logic, were inextricable. The logic was about propositions, formal statements built block by block. The house was about clean lines and building blocks. As his sister said, it was as though “logic itself became a house.”</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/wittgenstein-house.jpg" width="2000" height="1021" alt="The house Wittgenstein designed for his sister in Vienna" loading="lazy">
+        <figcaption>Haus Wittgenstein, Vienna</figcaption>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>The dispersal of the Vienna Circle after Hitler came to power was one of the most consequential brain drains in history. But where the members of the Vienna Circle went, so did their ideas. Even though their manifestos were readily available in the United States, the ideas in them did not take off until members of the group actually set up shop in America. Rudolf Carnap in Chicago, Kurt Gödel in Princeton.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="pair">
+          <figure><img src="img/carnap.jpg" width="473" height="333" alt="Rudolf Carnap at a blackboard with students" loading="lazy" style="object-position:28% 50%"><figcaption>Rudolf Carnap in Chicago</figcaption></figure>
+          <figure><img src="img/godel.jpg" width="1217" height="1123" alt="Kurt Gödel walking with Albert Einstein" loading="lazy" style="object-position:50% 30%"><figcaption>Kurt Gödel and Albert Einstein in Princeton</figcaption></figure>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>One seminar at a time, the logical positivists spread their ideas, which became part of textbooks, part of design schools, and everyday parlance, until whether you are aware of it or not, their ideas became your ideas.</p>
+
+        <p>When you ask someone to show you the evidence, when you make a distinction between facts and values, when you use an isotype pictograph bathroom sign, when you assemble IKEA furniture, when you conceive of human behavior as subject to rules, you are picking up a cerulean sweater left behind by the Vienna Circle.</p>
+      </div>
+
+    </section>
+
+    <!-- ============ THE BUILDERS, NOT THE BUILDINGS ============ -->
+    <section class="part" id="the-builders-not-the-buildings" data-bg="red">
+      <div class="card"><h2>The Builders, Not the Buildings</h2></div>
+
+      <div class="wrap col prose">
+        <p>In the 1980s, a man named Vinnie Massimo founded a pizza shop at College and Spadina. His first set of employees were a couple named Vien and Lieu Huynh, recent Vietnamese immigrants to Toronto. They modified Massimo’s pizza recipe by adding a brush of garlic oil as they did in their hometown in traditional Vietnamese cooking. Over the years, these initial employees hired their friends from Vietnam, training them in their distinctive style of pizza making.</p>
+
+        <p>When Massimo died, he passed the shop to his children, who had little prior interest in the culinary arts. They took over the store and sales immediately plummeted. The former Vietnamese staff had now dispersed throughout the city, but they saw the failures that were taking place under the new children’s leadership and banded together to buy back the business, turning it into what it is today: Fresca, a Vietnamese-Italian pizza store serving what is objectively the best slice of pizza in Toronto.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/fresca.jpg" width="1200" height="676" alt="The Fresca pizza shop on College Street, Toronto" loading="lazy">
+      </figure>
+
+      <div class="wrap col prose">
+        <p>In Dan Wang’s recent book <i>Breakneck</i>, he summarizes the Chinese way of building as follows: “Eternity should not inhabit the building. It should inhabit the builder.” The idea is that it is better to have flimsy buildings and skilled craftspeople than beautiful buildings and a populace that has forgotten to build them. Europe is filled with gorgeous cathedrals from centuries ago and void of the kinds of people who know how to build them anymore.</p>
+
+        <p>The knowledge of how to drizzle a simple slice of pizza with garlic and oil was in the Vietnamese workers who rolled the dough every day, not the Italian children who chose not to come into work. The knowledge follows the people, not the buildings.</p>
+
+        <p>There’s a cautionary tale here. Where people go, knowledge goes with them.</p>
+
+        <p>There’s a very famous example of this in Canadian history: the Avro Arrow. Many of you have likely heard the name. In response to the Soviet threat of bombers over the Arctic, Canada’s top aeronautics engineers banded together to build a state-of-the-art interceptor aircraft flying at twice the speed of sound called the Avro Arrow.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/avro-arrow.jpg" width="1024" height="575" alt="The Avro Arrow on the tarmac" loading="lazy">
+      </figure>
+
+      <div class="wrap col prose">
+        <p>At its height, the company Avro employed 15,000 people in Mississauga, a totally singular aerospace cluster that did not exist anywhere else in Canada or even the United States at that time.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/avro-rollout.jpg" width="1200" height="675" alt="A crowd gathered around the Avro Arrow at its rollout" loading="lazy">
+      </figure>
+
+      <div class="wrap col prose">
+        <p>Then, on the morning of February 20th, 1959, Prime Minister John Diefenbaker rose to the House of Commons and announced that the program would be terminated. Avro management read the news to its workers over the plant’s public PA system, and by the end of the day, every single employee had been let go. The day came to be called “Black Friday”. A few weeks later, the government declared that the remaining Avro Arrow aircraft would be destroyed and sold for parts.</p>
+
+        <p>Often, this is where the story of the Avro Arrow ends. For our purposes, however, it’s where it begins.</p>
+
+        <p>NASA had been founded just a few months prior, and its immediate concern was acquiring the best engineers in the world. Canada’s top aeronautics engineers were now unemployed en masse. NASA showed up at Pearson Airport. They declared anyone who wanted to from Avro could join them in an interview room. They interviewed 100 of the top engineers, hired 21 of them on the spot, and then brought them to work on the rockets that would land humanity on the moon.</p>
+
+        <p>These people included Jim Chamberlin, a Toronto-raised engineer who became the head of engineering for NASA’s first human spaceflight mission, and Owen Maynard from Sarnia, Ontario, who ended up the chief of systems engineering for the Apollo mission and was the first person NASA asked to design the lunar module. These engineers were described as a “godsend” by the NASA staff.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="row">
+          <figure style="--a:0.935"><img src="img/chamberlin.jpg" width="661" height="707" alt="Jim Chamberlin at his desk" loading="lazy"><figcaption>Jim Chamberlin</figcaption></figure>
+          <figure style="--a:0.930"><img src="img/maynard.jpg" width="586" height="630" alt="Owen Maynard beside a model of a spacecraft" loading="lazy"><figcaption>Owen Maynard</figcaption></figure>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>Canada had spent over a decade and several billion dollars assembling a world-class engineering culture in the construction of fighter jets in the suburbs of Toronto. And then, in a single day, we gave away that culture for free. In so doing, we essentially uninvented the capacity to build this particular kind of aircraft, and we have not reinvented it since.</p>
+
+        <p>The point here is that knowledge is not in textbooks. Knowledge is not in artifacts. Knowledge is in ourselves, and transmitted through scenes, through apprenticeships, through face-to-face contact, and through grappling with the real world together.</p>
+
+        <p>Now, I have narrated the side of this story that presents itself as a cautionary tale. But there is also a positive dimension to all of this. We are capable of generating knowledge, skills, and technique, and we are capable of sharing our knowledge with others. And most importantly for us as Canadians, we are capable of going to places where the knowledge is held and bringing it back home.</p>
+      </div>
+    </section>
+
+    <!-- ============ TAP IN ============ -->
+    <section class="part" id="tap-in" data-bg="green">
+      <div class="card"><h2>Tap In</h2></div>
+
+      <div class="wrap col prose">
+        <p>I want to open with yet another question. Why is Toronto so good at computers?</p>
+
+        <p>There are many reasons, of course. An amazing public education system. A history of consistent government investment in basic research. World-class universities, a history of immigrants making extraordinary contributions to the Canadian commons, and a highly scientifically literate general population.</p>
+
+        <p>These are all true. But even then, I think we are punching above our weight. Toronto was the first city on Earth to use a computer to control its traffic lights. We were pioneers in using software for one of its early mass applications, airline reservations. We did more than any other city to recruit and foster talent in deep neural networks when few others believed in the technology, and University of Waterloo graduates practically run Silicon Valley.</p>
+
+        <p>It’s hard to say why this has happened, but if we want to understand, we must go back to the beginning.</p>
+
+        <p>In 1945, after World War II, the University of Toronto’s executive leadership took an interest in computers, having heard about them being used for calculations for the atomic bomb, and their continued use in solving differential equations for the United States military. During World War II, Canada had also contributed to the nuclear effort in our own way, doing research on the peacetime uses of atomic energy. If you wonder why our province, for instance, has so many nuclear power plants, this is why. We had a head start. Our role in the war was to figure out how to use power, not for weaponry, but for energy.</p>
+
+        <p>Canadian scientists recognized that if they wanted to continue finding peacetime uses for nuclear power, they might be able to find peacetime uses for computers as well. So, with a budget of $1,000, a group of six University of Toronto professors got into a car, clown car style, to survey the entire American computing landscape and bring their findings back home.</p>
+
+        <p>They made a dozen stops. They visited John von Neumann at the IAS. They visited Grace Hopper at Harvard, Vannevar Bush at MIT. They went to the Pentagon, Aberdeen Proving Ground, Bell Labs, IBM. They saw every computer that had been made in the United States up to that point. And they arrived home having spent $980.33. And they were reimbursed for the remainder.</p>
+
+        <p>At the exact same time, a computer scientist by the name of Beatrice Worsley, a prodigious mathematics and physics student at U of T, had just left service in the Royal Canadian Navy and began her master’s degree at MIT. Her master’s was in studying the differential analyzer, which was an analog computer at that time. And she wrote this master’s thesis analyzing every single computer that had been built up to that point. When she graduated from her master’s and returned to Toronto in 1948, it is highly probable that Trixie Worsley knew more about computers than potentially any other person in the world.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/worsley.jpg" width="1500" height="844" alt="Beatrice Worsley at the controls of an early computer" loading="lazy">
+        <figcaption>Beatrice “Trixie” Worsley</figcaption>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>By the time she got there, the Computation Center was up and running at U of T, founded by those six mathematicians who returned from their journey. The first director was a Toronto-born-and-raised physicist named Kelly Gotlieb. Gotlieb’s first act as director of the Computing Center at U of T was to hire Trixie Worsley. His second was to hire a ragtag group of electrical engineers and mathematicians to start building UTEC, the University of Toronto Electric Computer. UTEC is Canada’s first collection of cracked engineers.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="row">
+          <figure style="--a:1.778"><img src="img/gotlieb.jpg" width="681" height="383" alt="Kelly Gotlieb beside a computer terminal" loading="lazy"><figcaption>Calvin “Kelly” Gotlieb</figcaption></figure>
+          <figure style="--a:1.240"><img src="img/utec.jpg" width="640" height="516" alt="Members of the UTEC team gathered around the machine" loading="lazy"><figcaption>UTEC</figcaption></figure>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>The UTEC team worked for several years on this device. Under Gotlieb’s leadership, every single person involved in the UTEC team became a notable figure in Canadian computer science. While the UTEC computer itself, the actual device, was neither made to fruition nor commercialized, it doesn’t matter. We are de-centering the device. The important thing was that every single person involved made an impact on Canadian computing in their own way. The knowledge here was in the builders, not the building.</p>
+
+        <p>Their masterpiece was the St. Lawrence Seaway, the largest joint U.S.-Canadian infrastructure project of the 20th century, which made the Great Lakes navigable to shipping from the Atlantic Ocean to Lake Superior for massive freighter ships, a 3,700-kilometer-long shipping route. The project required fluid dynamics calculations that would have taken years if done by hand. The U of T team, led by Gotlieb and Worsley, completed the job in weeks.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/seaway.jpg" width="1000" height="500" alt="A lock on the St. Lawrence Seaway" loading="lazy">
+        <figcaption>The St. Lawrence Seaway</figcaption>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>One of the students who passed through U of T’s Computation Center was Wes Graham, who then went on to found the Computing Center at the University of Waterloo. The famous Red Room at U Waterloo was under the leadership of Wes Graham.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/red-room.jpg" width="1280" height="854" alt="Mainframe computers in the Red Room at the University of Waterloo" loading="lazy">
+        <figcaption>The Red Room, University of Waterloo</figcaption>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>Why did they do this? Why did these people have to go on this big journey to learn about all of the computers from elsewhere?</p>
+
+        <p>We often hear in the technology world that it’s important to reason from first principles. Could this group of people not have simply sat in Toronto and reasoned from first principles about how to build a computer? Not really. They were very intelligent people, but more important was their need to place themselves in the tradition that they were contributing to. Much like shooting a film or writing a novel, designing a computer is not the kind of thing you can simply decide to do by yourself without having studied the people who have done it before you.</p>
+
+        <p>They needed to place themselves in this tradition and then return home and build new branches on the tree of knowledge. That’s not just how knowledge works in UTEC in Toronto. That’s how knowledge works everywhere.</p>
+
+        <p>We’re going to pause this portion of the story of UTEC and we’re going to move into a couple decades later where an American medievalist, a scholar of Chaucer, named John Leyerle, born in Maryland, made his way to Toronto for his academic career to found a center of medieval studies.</p>
+
+        <p>He was teaching people about <i>Beowulf</i>, and he was wearing this hat.</p>
+
+        <p>Much of what we know about the guy comes from a blog post written by his son titled “Things I Learned From My Dad: Having a Good Hat.”</p>
+      </div>
+
+      <figure class="wrap fig small">
+        <img src="img/leyerle-hat.jpg" width="1054" height="1086" alt="The blog post by Leyerle’s son, with a photograph of Leyerle in his hat" loading="lazy">
+      </figure>
+
+      <div class="wrap col prose">
+        <p>Leyerle in 1978 was installed as the Dean of Graduate Studies at the University of Toronto. In that capacity, he drafted a proposal for a Canadian Institute of Advanced Research. He was inspired by the Institute for Advanced Study at Princeton and wanted the kind of place where academics could gather without the pressure of having to write and apply for grants, where they could find the best people in the world, bring them to Canada, bring them to Toronto, and let their talents flourish.</p>
+
+        <p>News of Leyerle’s idea made its way to a physician named Fraser Mustard. Fraser Mustard invented the concept of “social determinants of health”, after reading about plagues in history. He wrote about Canada’s “real brain drain”: the lack of education of children due to lack of social services. And he had a very simple principle when it came to organizing: Announce first, fundraise later.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <img src="img/mustard.jpg" width="1200" height="675" alt="Fraser Mustard" loading="lazy">
+        <figcaption>Fraser Mustard</figcaption>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>He took Leyerle’s idea of building this center of excellence and he agency-maxed it. He just declared the existence of this new institute, CIFAR, a university without walls, prior to getting the majority of the funding that was required to make it happen in 1983.</p>
+
+        <p>The idea was this. Fund Canadian scientists from here and from around the world, give them money, give them professor jobs, and let them cook. This initial committee convened a meeting to find out which kinds of research were most in need of funding at this time. On that committee sat Kelly Gotlieb, the leader, 30 years prior, of U of T’s Computation Center. He said that it looked like a fairly promising area might be computing, robotics, and artificial intelligence.</p>
+
+        <p>CIFAR took his word for it. Gotlieb was the local expert and went ahead and funded that program in the early 1980s. One of the first recipients in the first tranche of funding in 1987 was an English psychologist working in the U.S. who disliked Ronald Reagan’s foreign policy and did not like that American computing research was funded by the Department of Defense. This possibility to work with CIFAR funding in Canada was his chance to end up somewhere less bellicose.</p>
+
+        <p>Geoffrey Hinton arrived in Toronto in 1987. Deep learning at that time was a dead end in academia, but Hinton and CIFAR stuck with it and recruited grad students and postdocs, including Yann LeCun from France and Yoshua Bengio in Montreal.</p>
+
+        <p>I take it that many of you know the story from here. Deep learning has, of course, come to become one of the most influential technologies, not just of our time, but potentially of all time. The three founders who met through these CIFAR programs in summer schools in Toronto and Montreal, they called themselves the deep learning mafia, and they won the Turing Award in 2018.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="row3">
+          <figure><img src="img/bengio.jpg" width="1250" height="1644" alt="Yoshua Bengio" loading="lazy" style="object-position:50% 20%"><figcaption>Yoshua Bengio</figcaption></figure>
+          <figure><img src="img/lecun.jpg" width="1264" height="1264" alt="Yann LeCun" loading="lazy" style="object-position:50% 20%"><figcaption>Yann LeCun</figcaption></figure>
+          <figure><img src="img/hinton-portrait.jpg" width="1285" height="1800" alt="Geoffrey Hinton" loading="lazy" style="object-position:50% 20%"><figcaption>Geoffrey Hinton</figcaption></figure>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>What is the lesson of this story of Canadian technology history? I think of it like this. Wherever you are, whoever you are, wherever you go, bring the best of what you have here.</p>
+
+        <p>This is a country and a city made up primarily of people who were not born here. Most of our grandparents, great-grandparents, had to have at some point come from somewhere else.</p>
+
+        <p>Canada has always welcomed people from everywhere to bring their best ideas here and build extraordinary things with them. It is often presented, especially to young people working in technology, that there are two options. They can stay here, lower their ambitions, and accept a slower pace of life. Or they can go to the United States where they can live out their dreams in full.</p>
+
+        <p>All of the stories I’ve just told you have been about the interchange of people and ideas, not just between those two countries, but between people around the world. You do not need to limit your geography or your place of contributing to the history of technology. It is possible to make contributions from afar, bring your insights and knowledge home, go elsewhere to gain schooling, knowledge, and expertise, and be welcomed back here with open arms.</p>
+
+        <p>You can go away and come back—that’s okay. Bring the best of what you have here.</p>
+      </div>
+    </section>
+
+    <!-- ============ YOU'RE IN THE LEVERAGE BUSINESS ============ -->
+    <section class="part" id="youre-in-the-leverage-business" data-bg="yellow">
+      <div class="card"><h2>You’re in the Leverage Business</h2></div>
+
+      <div class="wrap col prose">
+        <p>I want to take us back to the question of what technology is. I said at the beginning of this talk that technology is technique, institutions, and culture. But why are we doing any of that stuff anyway? What is the purpose of us setting up these institutions, of envisioning a better future?</p>
+
+        <p>We do it because we want something to be different in the world. We want to make people’s lives better. We want to push the human project forward. But these aims I’ve just described are not just the aims of technologists and technology. These are also the aims of politics, of media, and of art.</p>
+
+        <p>All of these things—technology, media, art, politics—are ultimately in the same business: the leverage business. The business of gaining a foothold over the course of human affairs and changing them in some way. For that reason, we should not be surprised when we see technologists engaging in media and politics. In fact, these are highly technology-like things. They are all part of the same leverage business.</p>
+
+        <p>As you walked around outside of this theater, you saw publications and people representing the dialogue about ideas. Doing philosophy and doing technology are, in many ways, part of the same thing. Trying to understand and change the world.</p>
+
+        <p>When you see technologists starting media companies, buying media properties, starting their own outlets; when you see the Pope release an encyclical on the use of AI; when people start publishing companies or running political campaigns—you are watching technologists participate in the leverage business.</p>
+      </div>
+
+      <!-- the slide's collage, laid out as three even rows -->
+      <figure class="wrap fig" role="img" aria-label="Technologists in the leverage business: a tech talk show, a venture firm’s podcast, a newspaper bought by a founder, Twitter, the Pope signing an encyclical, books from a tech company’s press, and a business magazine">
+        <div class="row">
+          <img src="img/lev-tbpn.jpg" width="1280" height="720" alt="" loading="lazy" style="--a:1.778">
+          <img src="img/lev-a16z.jpg" width="1024" height="525" alt="" loading="lazy" style="--a:1.950">
+        </div>
+        <div class="row">
+          <img src="img/lev-bezos.jpg" width="797" height="421" alt="" loading="lazy" style="--a:1.893">
+          <img src="img/lev-musk.jpg" width="906" height="597" alt="" loading="lazy" style="--a:1.518">
+        </div>
+        <div class="row">
+          <img src="img/lev-pope.jpg" width="1600" height="900" alt="" loading="lazy" style="--a:1.778">
+          <img src="img/lev-stripe-press.jpg" width="960" height="768" alt="" loading="lazy" style="--a:1.25">
+          <img src="img/lev-colossus.jpg" width="1126" height="1600" alt="" loading="lazy" style="--a:0.704">
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>I very briefly want to mention two ways that I think of people in Toronto as being able to tap into this leverage business in our own small way. These are just two suggestions of mine. And this is really something I want to invite you all to think about in your own projects and in your own domains. So just very briefly to get the ball rolling some ideas.</p>
+
+        <p>Media and politics immediately come to mind as very important. I wonder, as technologists in Toronto, how much time we spend thinking about our political impact, our time as prospective activists, our potential for running for office. How much time, when we are doing engineering or design, are we thinking of ourselves in dialogue with the people whose job it is to think about politics and global affairs? Ultimately, we are in the same business as them. Go to a talk at the Munk School.</p>
+      </div>
+
+      <figure class="wrap fig small mid">
+        <img src="img/munk-school.jpg" width="1050" height="701" alt="The sign for the Munk School of Global Affairs and Public Policy, under a tree in front of a stone building" loading="lazy">
+      </figure>
+
+      <div class="wrap col prose">
+        <p>The second suggestion I have is to think about our intellectual formation as technologists. Are there books that we should all be expected to read? Philosophical ideas that we should all be expected to have fluency in? I will argue that a shared bookshelf, an understanding that the people you meet in scenes like this are conversant in the same kinds of ideas, is an enormous way to build strong communities and affect great change. What might our Torontonian bookshelf be?</p>
+
+        <p>This is my first stab at six books. They are works about technology, about public works, about media. They are books written by professional Canadian historians, they are works of indigenous history. This is not a comprehensive bookshelf.</p>
+      </div>
+
+      <!-- the bookshelf as on the slide: covers tiled edge to edge in two rows, but every cover whole -->
+      <figure class="wrap fig">
+        <div class="bookshelf">
+          <div class="shelf-row">
+            <img src="img/book-understanding-media.jpg" width="600" height="834" alt="Understanding Media, by Marshall McLuhan" loading="lazy" style="--a:0.719">
+            <img src="img/book-made-modern.jpg" width="860" height="1290" alt="Made Modern: Science and Technology in Canadian History" loading="lazy" style="--a:0.667">
+            <img src="img/book-bush-garden.jpg" width="906" height="1400" alt="The Bush Garden, by Northrop Frye" loading="lazy" style="--a:0.647">
+            <img src="img/book-where-histories-meet.jpg" width="1100" height="1100" alt="Where Histories Meet, by Victoria Freeman" loading="lazy" style="--a:1.000">
+          </div>
+          <div class="shelf-row">
+            <img src="img/book-building-canada.jpg" width="708" height="1000" alt="Building Canada: A History of Public Works" loading="lazy" style="--a:0.708">
+            <img src="img/book-technology-and-empire.jpg" width="638" height="1000" alt="Technology and Empire, by George Grant" loading="lazy" style="--a:0.638">
+            <img src="img/book-real-world.jpg" width="625" height="1000" alt="The Real World of Technology, by Ursula M. Franklin" loading="lazy" style="--a:0.625">
+            <img src="img/book-discovery-of-insulin.jpg" width="648" height="1000" alt="The Discovery of Insulin, by Michael Bliss" loading="lazy" style="--a:0.648">
+          </div>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>The thing that I would be most delighted to see in a year is what this bookshelf would look like for all of you.</p>
+      </div>
+    </section>
+
+    <!-- ============ HISTORICAL ACTORS (REPRISE) ============ -->
+    <section class="part" id="historical-actors-reprise" data-bg="pink">
+      <div class="card"><h2>Historical Actors (Reprise)</h2></div>
+
+      <div class="wrap col prose">
+        <p>My goal this evening was to give you some ideas that you can use for the rest of your life to think about technology. I want you to think about how technology is more than just devices. Technology is about technique, institutions, and culture. When we look at a device, we should not just ask “what impact does this have on the world”, but rather, “what rearrangements of the world were necessary to make this possible?”</p>
+
+        <p>Creating things is about adding your mark to the canon of what comes before you. Study any person who has done great work in any medium, in any genre—music, film, fiction, technology, entrepreneurship—and they have an encyclopedic, Miranda Priestly-like understanding of their predecessors. This is The Great Conversation.</p>
+
+        <p>When Victor Wembanyama goes to study with the great NBA centers of history, that’s The Great Conversation. When Taylor Swift puts herself in a lineage with Clara Bow and Stevie Nicks, that is The Great Conversation. And when you turn to the people in this room, meet someone new, and engage in the process of grappling with the real world face-to-face together, that is The Great Conversation.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="row">
+          <figure style="--a:0.801"><img src="img/wembanyama.jpg" width="1281" height="1600" alt="Victor Wembanyama training with former NBA centers" loading="lazy"></figure>
+          <figure style="--a:1.022"><img src="img/bow-nicks-swift.jpg" width="1152" height="1127" alt="Portraits of Clara Bow, Stevie Nicks and Taylor Swift" loading="lazy"></figure>
+        </div>
+      </figure>
+
+      <div class="wrap col prose">
+        <p>When you understand that technology is more than just an artifact, you will become more likely to understand, and become, the people who are shaping the world.</p>
+
+        <p>Technologists are not just in the tool-making business, but the leverage business. And as you’ve seen from these examples, technology is a collaborative enterprise. Collaboration requires trust, and trust requires shared stakes, which can only be generated by gathering with real people in the real world, together. When you create scenes, when you build community, you are engaging in The Great Conversation.</p>
+
+        <p>My parting messages are as follows. To us as individuals, carry and find the lineage that most matters to you. As communities invest in scenes, as a country be open to great ideas from everywhere, and as humanity never forget that everything we call progress comes from conversation.</p>
+
+        <p>As we conclude, I want to propose some final questions for each of you to ponder. Who are your ancestors? Who is your biggest influence’s biggest influence? What knowledge do you hold? What knowledge do you seek? What is the message of your milieu? Which scribblers of the past are influencing you?</p>
+
+        <p>We are all part of The Great Conversation.</p>
+      </div>
+
+      <figure class="wrap fig">
+        <div class="lineage">
+          <div>
+            <div class="pics">
+              <img src="img/chamberlin.jpg" width="661" height="707" alt="Jim Chamberlin" loading="lazy">
+              <img src="img/fresca-front.jpg" width="760" height="817" alt="Fresca, on College Street" loading="lazy">
+            </div>
+            <p>From Jim Chamberlin to Vien and Lieu Huynh.</p>
+          </div>
+          <div>
+            <div class="pics">
+              <img src="img/worsley-machine.jpg" width="494" height="400" alt="Beatrice Worsley" loading="lazy">
+              <img src="img/hinton-bw.jpg" width="1285" height="1800" alt="Geoffrey Hinton" loading="lazy">
+            </div>
+            <p>From Beatrice Worsley to Geoff Hinton.</p>
+          </div>
+          <div>
+            <div class="pics">
+              <span class="badge"><img src="img/mustard-cifar.jpg" width="450" height="507" alt="Fraser Mustard" loading="lazy"><img class="logo" src="img/cifar.png" width="1200" height="433" alt="CIFAR" loading="lazy"></span>
+              <img src="img/ambition.jpg" width="843" height="845" alt="The Ambition logo" loading="lazy">
+            </div>
+            <p>From CIFAR to Ambition.</p>
+          </div>
+          <div>
+            <div class="pics">
+              <img src="img/waterloo.jpg" width="1301" height="1301" alt="A building at the University of Waterloo" loading="lazy">
+              <img src="img/apple-park.jpg" width="1358" height="806" alt="Apple Park, in Silicon Valley" loading="lazy">
+            </div>
+            <p>From Waterloo to Silicon Valley.</p>
+          </div>
+          <div>
+            <div class="pics">
+              <img src="img/innis.jpg" width="600" height="911" alt="Harold Innis" loading="lazy" style="aspect-ratio:3/4;object-position:32.4% 0">
+              <img src="img/mcluhan.jpg" width="736" height="1055" alt="Marshall McLuhan" loading="lazy" style="aspect-ratio:3/4;object-position:43% 0">
+              <img src="img/franklin.jpg" width="800" height="533" alt="Ursula Franklin" loading="lazy" style="aspect-ratio:3/4;object-position:62.2% 0">
+            </div>
+            <p>From Innis to McLuhan to Franklin and to all of us.</p>
+          </div>
+        </div>
+      </figure>
+
+      <div class="wrap col prose closing-lines">
+        <p class="opening">Find a tradition that is meaningful to you and you will never be lost for purpose. And most of all, never lose sight of the past.</p>
+        <p class="opening">The future depends on it.</p>
+      </div>
+    </section>
+
+    <div class="end">
+      <div class="qa-cta-fold"><div class="qa-cta-inner">
+        <div class="wrap col qa-cta">
+          <button class="vbtn qa-btn" type="button" aria-expanded="false" aria-controls="qa">
+            Continue to Q&amp;A
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
+          </button>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ============ Q&A (unfurls from the button above) ============ -->
+    <section class="qa-fold" id="qa" aria-label="Q&amp;A">
+      <div class="qa-inner"><div class="qa-body">
+      <div class="strip" data-strip data-count="5">
+        <div class="strip-track" tabindex="0" aria-label="Photographs from the Q&amp;A and the panel, scroll sideways">
+        <img src="img/qa/qa-08.jpg" width="1600" height="1068" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-09.jpg" width="1068" height="1600" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-01.jpg" width="1600" height="1067" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-03.jpg" width="1600" height="1068" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-07.jpg" width="1600" height="1068" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-08.jpg" width="1600" height="1068" alt="Joss speaking on the panel" loading="lazy" draggable="false">
+        <img src="img/qa/qa-09.jpg" width="1068" height="1600" alt="Chris D standing a step back from the microphone" loading="lazy" draggable="false">
+        <img src="img/qa/qa-01.jpg" width="1600" height="1067" alt="Michelle speaking on the panel" loading="lazy" draggable="false">
+        <img src="img/qa/qa-03.jpg" width="1600" height="1068" alt="Joss, Matthew and Ben laughing on stage" loading="lazy" draggable="false">
+        <img src="img/qa/qa-07.jpg" width="1600" height="1068" alt="The whole crowd in the theatre during the Q&A" loading="lazy" draggable="false">
+        <img src="img/qa/qa-08.jpg" width="1600" height="1068" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-09.jpg" width="1068" height="1600" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-01.jpg" width="1600" height="1067" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-03.jpg" width="1600" height="1068" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="img/qa/qa-07.jpg" width="1600" height="1068" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        </div>
+      </div>
+
+        <div class="card"><h2>Q&amp;A</h2></div>
+
+        <div class="wrap col prose qa-text">
+          <div class="turn asks">
+            <div class="who">Chris</div>
+            <p>I heard a lot about how Toronto and Canada have great education, but do you guys find there’s something missing within public education and how would you fill it?</p>
+          </div>
+          <div class="turn">
+            <div class="who">Ben</div>
+            <p>I think that the Toronto, Ontario School Board from 1990 to 2010, 2015 needs to be studied. It was unbelievably good. It’s produced spectacular talent. There’s something very particular and interesting about the kind of people that were formed in these institutions.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Michelle</div>
+            <p>I think that our education system, which was inherited from the British system, is very strict with disciplinary boundaries. I first encountered that when I was graduating from high school, and I was applying to colleges. You have to pick your major when you’re in the 12th grade, going into college. You’re not applying for a school, you’re applying for a program. It’s not like that everywhere. Actually, one of the reasons I decided to go to Stanford when I got in was because they gave me the “you don’t have to pick a major” siren song. And that was so, so helpful to me.</p>
+            <p>I think it would have been helpful to a lot of people in Canada to be able to go to an institution where you can say “I don’t know what sociology is”, or “I’m in the 12th grade. I don’t know what philosophy is” and you’d be given some time to explore. Our education system, which feels so rigid, and so professionalized, feels increasingly mismatched with the world we’re heading into. And I think we need to make alternate spaces where education is happening—where genuine mixing, genuine experimentation, and a deep, practical, rugged, hearty spirit can flourish, not just practical training.</p>
+            <p>But I will also say that the Canadian education system also did produce me. I learned a lot of great things when I was a kid. I went to public school, and it was awesome. So I’m not trying to shit on it. I just think that there’s spaces that don’t exist that I feel like that’s the next thing for us to build together.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Joss</div>
+            <p>I went to a very, very niche specific enrichment program as a child, where for four months of the year they let me work on a self-directed project, of any topic, presented in any medium, but I had to go talk to experts about it. I think that class is like the single greatest thing that ever happened to me. So something I think is very useful is an education that’s driven by your own interests, where you get coaching, but not instruction. I think more of that should happen.</p>
+          </div>
+          <div class="turn asks">
+            <div class="who">Karim</div>
+            <p>I’m thinking a lot about the phrase “knowledge is in the builders, not the buildings”. It’s very compelling. But I’m also thinking a lot about AI. Somebody earlier today was talking to me about how AGI is a small number of years away. What will that change? Does that change where knowledge is? What parts of technique, culture and institutions will change?</p>
+          </div>
+          <div class="turn">
+            <div class="who">Matthew</div>
+            <p>It’s an amazing question, and a very important one. And if you wanted to do a kind of Straussian reading of this lecture, you could argue that the whole thing was an answer to that question. That is to say, you could imagine that this whole lecture was about answering that question without stating it directly.</p>
+            <p>I am cautious to make predictions about the future, but I feel confident that this aspect of the human experience is not going to change. And in fact, the transmission of knowledge—in communities, between people, in apprenticeships—is only going to become more important, especially as we become more reliant for our economic flourishing and personal well-being on the kinds of skills that cannot be done by a computer even in principle. If AGI becomes very, very good at doing all the computer tasks, it will free us up to do a lot of non-computer tasks, and a lot of those are best learned by, like, stubbing your thumb a bunch of times.</p>
+            <p>One of the concerns that I do have, as a regular user of AI tools, is: in what ways am I voluntarily de-skilling myself by using this technology? And I think every time you use it, you are making that trade-off. There are certain things I was never good at in the first place that I’m very happy to continue to use this crutch to get a hundred times better than I otherwise could ever have been. Making websites, for example. I couldn’t do it before, and now I can do it at a pretty competent level. Not at a true expert level, but pretty good.</p>
+            <p>And then there are things like writing the script for this lecture, which I would never hand off, in the same way that I would never hand it off to another person, no matter how smart they were. It’s not about “intelligence”. It’s about the ability to think through the ideas, which is something I want to retain for me.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Ben</div>
+            <p>One thing I want to add to that: I would feel extremely confident that there are very large numbers of things that people do that AI will not be able to do. And I can give you one intuition pump for this, which is the Vienna Circle. One of their major projects was trying to create a formal language. They believe you could get your language so perfect that you would be able to precisely, comprehensively describe the nature of the world in such a way that you could never find gaps in it. You would have a complete answer in some way.</p>
+            <p>And within philosophy circles, this was very ascendant for a long time: this hyper-formalization of language, using language very precisely, the idea that all meaning is within the language. So if we just get our language perfect, if only we have enough language, we’ll be able to understand everything. But then by the mid-70s, they had all disproved themselves. Every person that was a member of the Vienna Circle had figured out that this was actually just not possible, that there’s so much more to reality than language. And that there are all these ways that language is partial, lossy, it’s a gloss, it doesn’t have concrete reality, it can’t be comprehensive. And so currently, all AI systems are just language machines. And so I feel very confident that they aren’t comprehensive for what a human is.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Michelle</div>
+            <p>I think that AI is only going to continue to become more powerful and more capable. But I think my intuition, the trend I’m seeing, is that it’s very good at empowering individuals, and by default disempowers collectives. And that scares me. So I think you and many of us in the room have had the experience of individually being empowered by these tools. But then often what happens is that I was empowered because, instead of calling my designer, I can have my AI do the part that I used to use a person for.</p>
+            <p>There’s a job loss argument about that, but even putting that aside, I actually think the ability to keep up our capacity to rely on one another, to ask each other for help, to interface with other humans through relationships of need and collaboration, that is a muscle. I genuinely believe there are certain things that we can only do by extended mind thinking together as human beings. So if that muscle atrophies, we basically collectively as a species foreclose all of those ideas, solutions, inventions. If we lose the ability to think together as fleshy humans, that’s what I worry about the most. AI is really powerful and wonderful if you’re one person. But how do we design against its more corrosive collective effects? That’s something I worry about a lot.</p>
+          </div>
+          <div class="turn asks">
+            <div class="who">Daniel</div>
+            <p>Matthew, there was a really beautiful moment at the end where you got emotional. And I’m wondering if you could just tell us a little bit more, give some more color for what moved you so much in that moment. And more generally for everyone, what actually moves you to be a part of the great conversation and put all this energy into an event like this?</p>
+          </div>
+          <div class="turn">
+            <div class="who">Matthew</div>
+            <p>Beautiful question. Thank you so much. For me, thinking about this history, it’s all very real and very alive. All of these people did all of this work and we are the inheritors of so much. This is the thread that runs through this lecture, that runs through my walking tours. When you walk over a bridge: people did that for real, you know? What an extraordinary gift to have benefited from this massive thing that came before us and that we now have the amazing responsibility to continue into the future. What a challenge and what an opportunity, what a beautiful thing to be able to be a part of.</p>
+            <p>And then also, it’s just very emotional that you are all here to listen to this and to meet one another and to be part of something in this city. For me, a huge amount of the weight of all this is just being able to bring together my friends to take this thing that we all share—creating wonderful gatherings in the city of Toronto, which is ultimately the thing that really unifies our projects—and to be able to do it at a scale that none of us could do alone is really, really special.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Ben</div>
+            <p>I almost cried at the beginning when the quotes came up from Keynes and so forth with the Social Network soundtrack. The, you know, the hairs on the back of my neck went up. I used to go to a lot of theater as a kid and I had that sense of, wow, we are having a moment of collective drama in the same way that the Greeks did 2,500 years ago. And we’re being transformed by it. And I’m on this side of the stage.</p>
+          </div>
+          <div class="turn asks">
+            <div class="who">Akil</div>
+            <p>Hypothetically, if one wanted to begin conversing with their predecessors, how should one think about how to do this? Should one become completely embedded in an institution that practices the things that they want to study? Is it just enough to get in a car and go talk to them for a little bit? Can you do this purely through reading what they have said before? What level of embeddedness is necessary?</p>
+          </div>
+          <div class="turn">
+            <div class="who">Michelle</div>
+            <p>This is a great question. I don’t think reading is enough. I’m sorry. Which is crazy because Ben and I run a reading group, but that’s the doorway. So that’s the first thing I’ll say. I don’t think just reading is enough.</p>
+            <p>I think that starting with what moves you in the world that was in any way touched by a person is a great place to start. So that could be a building. It could be an object. It could be a book. One of my favorite buildings in the world is the Toronto Reference Library. Figuring out, okay, who made this? But also to go back to Matthew’s thesis, what world made this actually? Because we often learn who the architect was, then stop there. But it’s actually much more interesting to ask: who were they talking to? Where did they go to school? Where did they get the ideas to do this? Were they part of a movement? Take a look at the other buildings in that movement. That’s the research part.</p>
+            <p>And then the getting in the clown car part is either finding the places where that tradition is in some way still alive. So if that person is still teaching, then yes, taking the plane, taking the boat, taking the Arctic trek to see them is almost always worth it. If there’s direct lineage, then it’s worth being a part of it, or meeting the people reviving it, or finding out if there are other people studying it, or trying to practice it. Who are the architects today who are trying to make buildings like that, or who were inspired by that?</p>
+            <p>Getting in contact and conversation, I think, is the next best thing. It’s about reading together in community. Not just reading by yourself. If you’re interested in architecture, you can say, “let me start an architecture appreciation group and bring my friends there and let’s all talk about it and do research”. Now you’ve got a scene going. But I think the absolute least leverage thing you can do is read by yourself in your room. And it’s actually the first thing that we tend to go to. And technology is really good at enabling us to do so. I’d really caution you to push past that part. What matters is being together.</p>
+          </div>
+          <div class="turn asks">
+            <div class="who">Dylan</div>
+            <p>In a previous life, I worked at U of T and a big part of my job was trying to retain all of our wonderful professors from getting poached by all the great schools in the States with double the salary. And I look at the four of you on stage as some of the most important young Torontonians that we have. I think of you as the Toronto mafia. And I know you are here for, you know, other reasons, and I’m sure you have opportunities to go to the States. I just want to know what keeps you here and how we can keep more people like you here.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Joss</div>
+            <p>I’m going to directly plagiarize from the CEO of Shopify, Tobi. His answer to this every time is: “I like it here”. That’s pretty much it. I like it here. I have not felt in any way that staying here has held me back. The people I love are here. People are so supportive of what I’m working on here. People show up in rooms like this here. Yeah, I like it here. That’s pretty much it.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Matthew</div>
+            <p>Truth nuke: I don’t live here most of the year. I’m doing my PhD in the United States. I think that the binary of “you’re here” or “you’re there” is not good. And I think that many people want to and should go get educated in other places. Different places in the world have different affordances for your career or your education. So viewing these things as a one-way street is not the move. Michelle, Ben, and I all went to school in other countries, but the main thing we have chosen to do with this education is bring it to Toronto. We all like it here, but we don’t have to build walls around ourselves. The publications in the lobby—there are American publications and Toronto publications right beside each other, and that is very much part of what we believe. Ideas come back and forth, and so do we, and that’s not a problem. Ideas need space to move around if they’re going to flourish.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Michelle</div>
+            <p>The reasons I left the U.S. are really complex. They’re structural and philosophical and moral and emotional, but one thing I really want to say on this topic is we talk a lot about salary, and I actually think what keeps really interesting intellectuals is not exactly salary. It’s the opportunity to grow and to do your best work, and I started to feel really good about living here when I felt that I was growing, and I’m really interested in creating environments where great, really smart people can feel like they’re growing intellectually here. I think that’s probably the number one most important thing we can do as a country to retain talent. It’s not just a pure economics game, because often if you talk to people who leave, they’re not necessarily the kinds of people who are just trying to maximize pay.</p>
+            <p>If you’re trying to stay in Canada, then it’s about leaning in and figuring out how you can get that feeling for yourself. And if you are in a position of power, ask what you can do to change systems to make it less crappy to grow and to meet cool people here. We have to change those systems, but I think it is really possible, and it’s not just purely quantitative.</p>
+          </div>
+          <div class="turn asks">
+            <div class="who">Gabriel</div>
+            <p>For each of you, what does it look like to fulfill that vision of bringing your best here instead of leaving Canada in order to fulfill it?</p>
+          </div>
+          <div class="turn">
+            <div class="who">Ben</div>
+            <p>I fly out the intellectuals that I would like to listen to in person for a lecture series. My hope is to be the next Massey Lectures, which had an impact well beyond the borders of Canada, bringing the best intellectuals in the world here.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Joss</div>
+            <p>I’ve been pretty intentional about speaking to the specific people I want mentorship for in this country. I’ve been very grateful that people have made very specific introductions for me, and I’ve been very impressed with the generosity of many of the people who do build their lives in this country, who are former founders, who are willing to mentor me and really support me and invest in what I’m doing. I think that also goes both ways. My theory is that people are so willing to help me because I am also constantly trying to find young, talented people, give them opportunities to develop their sense of self, and have experiences that they might not otherwise be able to have just walking down the streets of Toronto. I think it really comes from this active ecosystem building, where you’re reaching out to create opportunities for other people. You’re raising your ambition and bringing everybody with you. And I think people take note of that and then they’re also willing to pull you up. It’s really about that collective sense of raising the bar for each other.</p>
+          </div>
+          <div class="turn">
+            <div class="who">Michelle</div>
+            <p>I agree with all this. I just want to talk about an aspect that hasn’t been talked about yet, which is policy. We need to be doing more serious play in our country, whether that’s experimentation, trying things that don’t work, or releasing things that aren’t perfect. I think in the long run that’s what drives cultures of growth and interesting intellectual expansion that bring really cool, talented people here. But sometimes when people try to engage in experimentation and play here, we run into policy—local, provincial, federal—blockers. A lease tells you you can’t do something, or you booked out a space and you’re not allowed to do some specific thing, or you have to turn in a script three weeks before something happens so you can’t change anything.</p>
+            <p>Those things might seem small, but they make it really difficult to play in a serious way. So I think whatever we can do at the highest levels to enable spontaneity, and also reconnect with the part of our cultural heritage that does value that. Canadians are not serious—serious as in dull!—people. It’s not like ordinary Canadians want the entire world to be super tidy and follow the rules. In many ways, we’ve inherited a political system that isn’t fully working for who we actually are.</p>
+            <p>And so I think if we can collectively try to change that, and create the conditions for that space, it will do far more than what we’re trying to do on this stage already, which is to make space in the cracks of those structures, which is important too. If you’re in a position to change these structures, or you want to organize with people, I think the highest leverage thing we can do is create as many spaces as possible for serious play.</p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>May 27, 2026</span>
+      <a href="/">The Great Conversation</a>
+      <span>Toronto</span>
+    </div>
+  </footer>
+
+<script>
+  // The seven timescales. The picture pins to the top of the screen while the seven paragraphs
+  // scroll up beneath it, at half the speed of the scroll (SLOW), so the reader has time to watch
+  // each photo arrive. The paragraphs keep their ordinary spacing; the extra scrolling room comes
+  // from padding under them that the slowed text never reaches (it sits inside the text block,
+  // since a pinned element ignores its container's own padding).
+  // p runs from 0 (1 week) to 6 (200 years): it reaches j exactly when paragraph j arrives just
+  // under the picture, and each zoom plays while the next paragraph rises into that place.
+  // Photo i fills the frame until p reaches i, then shrinks into the bottom-left corner by a
+  // factor of K for every step after, the whole nest with it. What's drawn glides toward p,
+  // so a mouse wheel's jumps come out as one smooth movement.
+  (function () {
+    var root = document.querySelector('[data-nest]');
+    if (!root) return;
+    var stage = root.querySelector('.nest-stage');
+    var frame = root.querySelector('.nest-frame');
+    var text = root.querySelector('.nest-steps');
+    var phs = [].slice.call(root.querySelectorAll('.nest-ph'));
+    var steps = [].slice.call(root.querySelectorAll('[data-step]'));
+    var btns = [].slice.call(root.querySelectorAll('[data-go]'));
+    var n = phs.length;
+    var K = 0.325;      // each photo sits at 32.5% of the one it's nested in, as on the slides
+    var SLOW = 2;       // px of scrolling for every px the text moves while the picture is pinned
+    var START = 0.4;    // how far the next paragraph has risen before the zoom begins (0 to 1)
+    var GLIDE = 110;    // ms: how closely the picture follows the scroll
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var shown = 0, target = 0, active = -1, raf = 0, last = 0, cell = 0;
+    var S = [], T = 0;  // where each paragraph sits in the text, and how far the slowed text travels
+
+    root.classList.add('on');
+    phs.forEach(function (el, i) { el.style.zIndex = n - i; });
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function ease(x) { return x * x * (3 - 2 * x); }
+    function measureCell() {
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--cell)';
+      document.body.appendChild(probe);
+      cell = probe.getBoundingClientRect().width || 0;
+      probe.remove();
+    }
+    function layout() {
+      measureCell();
+      var top0 = steps[0].offsetTop;
+      S = steps.map(function (el) { return el.offsetTop - top0; });
+      T = S[n - 1];
+      text.style.paddingBottom = (T * (SLOW - 1)) + 'px';  // inside the text block, so the picture stays pinned through it
+    }
+    // how far into the pinned stretch the page has scrolled
+    function pinned() { return -root.getBoundingClientRect().top; }
+    // how far the text has moved, in its own pixels
+    function travel(s) {
+      if (s <= 0) return s;
+      if (s <= SLOW * T) return s / SLOW;
+      return s - T * (SLOW - 1);
+    }
+    function progress(t) {
+      if (t <= S[0]) return 0;
+      if (t >= S[n - 1]) return n - 1;
+      var j = 0;
+      while (j < n - 2 && t >= S[j + 1]) j++;
+      var f = (t - S[j]) / (S[j + 1] - S[j]);
+      var e = clamp((f - START) / (1 - START), 0, 1);
+      return j + (reduce ? Math.round(e) : ease(e));
+    }
+    function draw(p) {
+      var w = frame.clientWidth;
+      phs.forEach(function (el, i) {
+        var d = p - i;
+        var sc = d > 0 ? Math.pow(K, d) : 1;
+        el.style.visibility = (d <= -1 || sc * w < 2) ? 'hidden' : 'visible';
+        el.style.transform = sc === 1 ? 'none' : 'scale3d(' + sc + ',' + sc + ',1)';
+      });
+      var a = Math.round(p);
+      if (a !== active) {
+        active = a;
+        btns.forEach(function (b) {
+          if (+b.getAttribute('data-go') === a) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
+        });
+      }
+    }
+    // hold the text back so it rises at 1/SLOW of the scroll while the picture is pinned
+    function moveText(s) {
+      var hold = clamp(s, 0, SLOW * T) * (1 - 1 / SLOW);
+      text.style.transform = hold ? 'translate3d(0,' + hold + 'px,0)' : '';
+    }
+    // keep the pinned band's grid lined up with the page's
+    function alignGrid() {
+      if (!cell) return;
+      var top = window.scrollY + stage.getBoundingClientRect().top;
+      stage.style.backgroundPosition = '0 ' + (-(top % cell)) + 'px';
+    }
+    function tick(now) {
+      raf = 0;
+      var dt = last ? Math.min(now - last, 64) : 16;
+      last = now;
+      var s = pinned();
+      moveText(s);
+      target = progress(travel(s));
+      shown = reduce ? target : shown + (target - shown) * (1 - Math.exp(-dt / GLIDE));
+      if (Math.abs(target - shown) < 0.0005) shown = target;
+      draw(shown);
+      alignGrid();
+      if (shown !== target) raf = requestAnimationFrame(tick);
+      else last = 0;
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', function () { layout(); wake(); });
+    layout();
+    var s0 = pinned();
+    moveText(s0);
+    shown = target = progress(travel(s0));
+    draw(shown);
+    alignGrid();
+    // fonts and pictures can shift the paragraphs once they load
+    window.addEventListener('load', function () { layout(); wake(); });
+    if (document.fonts) document.fonts.ready.then(function () { layout(); wake(); });
+
+    // the labels jump to their paragraph
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var top = window.scrollY + root.getBoundingClientRect().top + S[+b.getAttribute('data-go')] * SLOW;
+        window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  })();
+</script>
+<script>
+  // Continue to Q&A: the section below the lecture unfurls and the page glides down to it, as one movement.
+  (function () {
+    var btn = document.querySelector('.qa-btn');
+    var qa = document.getElementById('qa');
+    if (!btn || !qa) return;
+    var end = btn.closest('.end');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var DUR = 1300;
+    function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+    // fetch the photographs before they're needed, as the reader nears the button,
+    // so the Q&A never opens onto empty frames
+    var pics = [].slice.call(qa.querySelectorAll('img'));
+    function preload() { pics.forEach(function (im) { im.loading = 'eager'; }); }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { preload(); io.disconnect(); }
+      }, { rootMargin: '1500px 0px' });
+      io.observe(end);
+    } else preload();
+
+    btn.addEventListener('click', function () {
+      preload();
+      qa.classList.add('open');
+      end.classList.add('done');
+      btn.setAttribute('aria-expanded', 'true');
+      window.dispatchEvent(new Event('resize'));
+      if (reduce) { window.scrollTo({ top: window.scrollY + qa.getBoundingClientRect().top, behavior: 'instant' }); return; }
+      // glide to the top of the Q&A on the same curve as the unfurling; the page changes shape
+      // as it goes, so the destination is measured afresh each frame
+      var y0 = window.scrollY, t0 = performance.now();
+      (function glide(now) {
+        var t = Math.min((now - t0) / DUR, 1);
+        var target = window.scrollY + qa.getBoundingClientRect().top;
+        window.scrollTo({ top: y0 + (target - y0) * ease(t), behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(glide);
+      })(t0);
+    });
+  })();
+</script>
+<script>
+  // Filmstrips: each drifts slowly to the left on its own and loops forever. Scrolling,
+  // dragging, flicking or the arrows add speed on top of the drift, and that extra speed
+  // fades away smoothly until the strip is back at its normal pace. It never stops and waits.
+  document.querySelectorAll('[data-strip]').forEach(function (root) {
+    var track = root.querySelector('.strip-track');
+    var imgs = track.querySelectorAll('img');
+    var count = +root.getAttribute('data-count');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var BASE = reduce ? 0 : 55; // drift, px per second
+    var WHEEL_TAU = 140;        // ms: how closely the strip follows a mouse wheel or trackpad
+    var ARROW_TAU = 260;        // ms: how quickly an arrow press glides into place
+    var FLING_TAU = 600;        // ms: how quickly leftover speed fades back to the drift
+    var MAX_FLING = 6000;       // px per second
+
+    var setW = 0;               // width of one full series, gap included
+    var pos = 0;                // where scrollLeft should be (kept as a float)
+    var pending = 0, pendingTau = WHEEL_TAU; // distance still to glide from wheel or arrows
+    var extra = 0;              // speed on top of the drift, fading to 0
+    var holding = false;        // a finger or the mouse button is down on the strip
+    var native = false, nativeAt = 0, nativeVel = 0; // the browser is scrolling (touch momentum)
+    var visible = false, pageHidden = document.hidden, last = 0, raf = 0;
+
+    function measure() {
+      var keep = setW ? (pos - setW) / setW : 0;
+      setW = imgs[count].offsetLeft - imgs[0].offsetLeft;
+      pos = setW + keep * setW;
+      track.scrollLeft = pos;
+    }
+    // keep pos inside the middle copy so there is always room on both sides
+    function wrap() {
+      if (pos >= 2 * setW) pos -= setW;
+      else if (pos < setW) pos += setW;
+    }
+    function apply() { track.scrollLeft = pos; }
+    function clamp(v) { return Math.max(-MAX_FLING, Math.min(MAX_FLING, v)); }
+
+    function tick(now) {
+      raf = 0;
+      var dt = last ? Math.min(now - last, 100) : 0;
+      last = now;
+      if (native && !holding && now - nativeAt > 90) {
+        // the browser's own momentum has finished: carry on at its last speed
+        native = false;
+        extra = clamp(nativeVel) - BASE;
+        wrap();
+      }
+      if (!holding && !native && dt) {
+        var k = Math.exp(-dt / FLING_TAU);
+        var move = BASE * dt / 1000 + extra * (FLING_TAU / 1000) * (1 - k);
+        extra *= k;
+        var kp = Math.exp(-dt / pendingTau);
+        move += pending * (1 - kp);
+        pending *= kp;
+        if (Math.abs(pending) < 0.05) pending = 0;
+        pos += move;
+        wrap();
+        apply();
+      }
+      if (visible && !pageHidden) raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!raf && visible && !pageHidden) { last = 0; raf = requestAnimationFrame(tick); } }
+
+    // mouse wheel and trackpad: sideways movement moves the strip, up and down still scrolls the page
+    track.addEventListener('wheel', function (e) {
+      var dx = e.deltaX, dy = e.deltaY;
+      if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+      if (Math.abs(dx) <= Math.abs(dy)) return;
+      e.preventDefault();
+      if (e.deltaMode === 1) dx *= 40;
+      else if (e.deltaMode === 2) dx *= track.clientWidth;
+      pending += dx;
+      pendingTau = WHEEL_TAU;
+      start();
+    }, { passive: false });
+
+    // anything else that scrolls the track natively (a swipe on a phone and its momentum): follow it
+    track.addEventListener('scroll', function () {
+      var sl = track.scrollLeft;
+      if (Math.abs(sl - pos) <= 2) return;   // our own movement
+      var t = performance.now();
+      if (native && t - nativeAt < 150) {
+        var v = (sl - pos) / Math.max(t - nativeAt, 1) * 1000;
+        nativeVel = nativeVel * 0.5 + v * 0.5;
+      } else {
+        nativeVel = 0;
+      }
+      native = true; nativeAt = t; pos = sl; pending = 0; extra = 0;
+    }, { passive: true });
+    track.addEventListener('touchstart', function () { holding = true; pending = 0; extra = 0; }, { passive: true });
+    track.addEventListener('touchend', function () {
+      holding = false;
+      // lifted without a flick: ease up from a standstill
+      if (!native || performance.now() - nativeAt > 60) { native = false; extra = -BASE; wrap(); }
+    });
+
+    function step(dir) {
+      pending += dir * track.clientWidth * 0.8;
+      pendingTau = reduce ? 1 : ARROW_TAU;
+      start();
+    }
+    root.querySelectorAll('.strip-btn').forEach(function (b) {
+      b.addEventListener('click', function () { step(+b.getAttribute('data-dir')); });
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+
+    // click and drag with a mouse; letting go mid-drag flings it, then it settles back to the drift
+    var down = false, startX = 0, startLeft = 0, moved = false, samples = [];
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; holding = true; pending = 0; extra = 0;
+      startX = e.clientX; startLeft = pos;
+      samples = [[performance.now(), pos]];
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add('dragging'); }
+      if (moved) {
+        pos = startLeft - dx; apply();
+        var t = performance.now();
+        samples.push([t, pos]);
+        while (samples.length > 2 && t - samples[0][0] > 100) samples.shift();
+      }
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false; holding = false;
+      track.classList.remove('dragging');
+      var t = performance.now(), v = 0, first = samples[0], lastS = samples[samples.length - 1];
+      if (moved && t - lastS[0] < 80 && lastS[0] > first[0]) v = (lastS[1] - first[1]) / (lastS[0] - first[0]) * 1000;
+      if (moved) extra = clamp(v) - BASE;
+      wrap(); apply();
+    });
+
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      start();
+    }).observe(track);
+    document.addEventListener('visibilitychange', function () {
+      pageHidden = document.hidden;
+      start();
+    });
+    window.addEventListener('resize', measure);
+    measure();
+  });
+</script>
+</body>
+</html>
