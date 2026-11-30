@@ -278,10 +278,13 @@
     /* the lecture is the evening's main event, so it gets its own room: the page's blue fades into
        near-black, with plenty of space around the three ways in, then fades back to blue */
     #watch {
-      --fade: clamp(150px, 16vw, 260px);
-      margin-top: var(--gap);
-      padding: calc(var(--fade) + var(--gap) * 0.6) 0 calc(var(--fade) + var(--gap) * 0.9);
+      --fade: clamp(110px, 11vw, 180px);
+      margin-top: calc(var(--gap) * 0.5);
+      padding: calc(var(--fade) + var(--gap) * 0.25) 0 var(--fade);
     }
+    /* the room is wider than the text column, so the three ways in can be big */
+    #watch .wrap { max-width: 1440px; }
+    #watch + .band { padding-top: calc(var(--gap) * 0.6); }
     /* the dark sits under the page's grid (z-index -1), so the grid runs on through the room */
     #watch::before {
       content: "";
