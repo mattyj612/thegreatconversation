@@ -278,16 +278,16 @@
     /* the lecture is the evening's main event, so it gets its own room: the page's blue fades into
        near-black, with plenty of space around the three ways in, then fades back to blue */
     #watch {
-      --fade: clamp(110px, 11vw, 180px);
-      margin-top: calc(var(--gap) * 0.5);
-      padding: calc(var(--fade) + var(--gap) * 0.25) 0 var(--fade);
+      --fade: clamp(70px, 7vw, 120px);
+      margin-top: calc(var(--gap) * 0.25);
+      padding: calc(var(--fade) + var(--gap) * 0.1) 0 var(--fade);
     }
     /* the room is wider than the text column, so the three ways in can be big */
     #watch .wrap { max-width: 1310px; }
-    #watch + .band { padding-top: calc(var(--gap) * 0.6); }
+    #watch + .band { padding-top: calc(var(--gap) * 0.35); }
     @media (max-width: 760px) {
-      #watch { --fade: 72px; --fade-b: 44px; margin-top: calc(var(--gap) * 0.4); padding: calc(var(--fade) + 8px) 0 var(--fade-b); }
-      #watch + .band { padding-top: 14px; }
+      #watch { --fade: 52px; --fade-b: 36px; margin-top: calc(var(--gap) * 0.2); padding: calc(var(--fade) + 4px) 0 var(--fade-b); }
+      #watch + .band { padding-top: 10px; }
       #watch .eyebrow { margin-bottom: 22px; }
       .ways { gap: 18px; }
     }
