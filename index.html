@@ -285,6 +285,12 @@
     /* the room is wider than the text column, so the three ways in can be big */
     #watch .wrap { max-width: 1310px; }
     #watch + .band { padding-top: calc(var(--gap) * 0.6); }
+    @media (max-width: 760px) {
+      #watch { --fade: 72px; --fade-b: 44px; margin-top: calc(var(--gap) * 0.4); padding: calc(var(--fade) + 8px) 0 var(--fade-b); }
+      #watch + .band { padding-top: 14px; }
+      #watch .eyebrow { margin-bottom: 22px; }
+      .ways { gap: 18px; }
+    }
     /* the dark sits under the page's grid (z-index -1), so the grid runs on through the room */
     #watch::before {
       content: "";
@@ -292,7 +298,7 @@
       inset: 0;
       z-index: -1;
       background: linear-gradient(to bottom, var(--blue) 0, var(--ink) var(--fade),
-        var(--ink) calc(100% - var(--fade)), var(--blue) 100%);
+        var(--ink) calc(100% - var(--fade-b, var(--fade))), var(--blue) 100%);
     }
     #watch .eyebrow { margin-bottom: clamp(30px, 4vw, 56px); }
     .ways {
