@@ -179,13 +179,6 @@
       user-select: none;
       -webkit-user-drag: none;
     }
-    .strip-ui {
-      display: flex;
-      justify-content: flex-end;
-      margin: clamp(14px, 2vw, 22px) var(--edge) 0;
-    }
-    .strip-arrows { display: flex; gap: 8px; }
-    .strip-btn { background: transparent; padding: 9px 12px; }
 
     /* ---------- SECTIONS ---------- */
     section.band {
@@ -201,7 +194,7 @@
     }
     .lead {
       font-size: clamp(1.35rem, 3vw, 2rem);
-      line-height: 1.18;
+      line-height: 1.23;
       letter-spacing: -0.025em;
       margin: 0;
       max-width: 22ch;
@@ -209,7 +202,7 @@
     p { margin: 0; }
     .body-copy {
       font-size: clamp(1rem, 1.5vw, 1.18rem);
-      line-height: 1.5;
+      line-height: 1.564;
       letter-spacing: -0.015em;
       color: var(--fg);
       max-width: 56ch;
@@ -217,7 +210,7 @@
     /* the short standalone paragraphs (book fair, watch parties) read better a step up */
     .body-copy.mid {
       font-size: clamp(1.1rem, 1.85vw, 1.42rem);
-      line-height: 1.34;
+      line-height: 1.397;
       letter-spacing: -0.02em;
       max-width: 34ch;
     }
@@ -325,7 +318,7 @@
     /* Closing line above the team photo */
     .next-msg {
       font-size: clamp(1.35rem, 3vw, 2rem);
-      line-height: 1.2;
+      line-height: 1.251;
       letter-spacing: -0.025em;
       /* same measure as /retro's Next Steps line */
       max-width: 42ch;
@@ -468,7 +461,7 @@
     .maker-mark img { display: block; height: calc(100% * var(--s, 1)); width: auto; }
     .maker-name {
       font-size: clamp(0.82rem, 1.1vw, 0.92rem);
-      line-height: 1.2;
+      line-height: 1.251;
       letter-spacing: -0.015em;
     }
     @media (max-width: 820px) {
@@ -626,12 +619,6 @@
         <img src="/photos/RCL_5245.jpg" width="1800" height="1201" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/livestream.jpg" width="1350" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
       </div>
-      <div class="strip-ui">
-        <div class="strip-arrows">
-          <button class="vbtn strip-btn" type="button" data-dir="-1" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="vbtn strip-btn" type="button" data-dir="1" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -701,12 +688,6 @@
         <img src="/photos/DSC02362.jpg" width="1200" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/RCL_4968.jpg" width="1201" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
       </div>
-      <div class="strip-ui">
-        <div class="strip-arrows">
-          <button class="vbtn strip-btn" type="button" data-dir="-1" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="vbtn strip-btn" type="button" data-dir="1" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -731,6 +712,10 @@
         <a class="link-btn ghost" href="#" target="_blank" rel="noopener" data-placeholder="spotify">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5 15.9a.7.7 0 0 1-.9.2c-2.6-1.6-5.8-1.9-9.6-1a.7.7 0 1 1-.3-1.3c4.2-1 7.7-.6 10.6 1.2.3.2.4.6.2.9zm1.3-3a.9.9 0 0 1-1.2.3c-2.9-1.8-7.4-2.3-10.9-1.3a.9.9 0 1 1-.5-1.7c4-1.2 9-.6 12.3 1.5.4.3.6.8.3 1.2zm.1-3.1C14.9 8.7 9.1 8.5 5.7 9.5a1 1 0 1 1-.6-2c3.9-1.2 10.3-1 14.3 1.4a1 1 0 0 1-1 1.9z"/></svg>
           Listen on Spotify
+        </a>
+        <a class="link-btn ghost" href="/transcript/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z"/><path d="M14 2.8v5h5"/><path d="M9 12h7M9 15.5h7M9 19h4.5"/></svg>
+          Read the Lecture
         </a>
       </div>
     </div>
