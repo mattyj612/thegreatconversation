@@ -192,6 +192,12 @@
     }
     .listen a:hover { text-decoration: underline; }
     .listen svg { width: 15px; height: 15px; flex: none; }
+    /* on phones the three don't fit on one line, so the date takes its own line and the two
+       links sit side by side under it, rather than one of them wrapping on its own */
+    @media (max-width: 600px) {
+      .head-meta { gap: 8px 20px; }
+      .head-meta .meta { flex-basis: 100%; }
+    }
 
     /* ---------- THE TEXT ---------- */
     /* flow-root keeps the last picture's spacing inside its section, so no gap opens between them */
