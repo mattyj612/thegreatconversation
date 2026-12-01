@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Great Conversation Transcript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
   <meta name="description" content="The full text of The Great Conversation, a lecture by Matthew Jordan at the Isabel Bader Theatre, Toronto, May 27, 2026.">
   <meta property="og:title" content="The Great Conversation: Read the Lecture">
   <meta property="og:description" content="The full text of The Great Conversation, a lecture by Matthew Jordan at the Isabel Bader Theatre, Toronto, May 27, 2026.">
@@ -221,18 +224,25 @@
     /* the quotes follow straight on from the title */
     .lec-head + main > .part:first-child { padding-top: 0; }
     .epigraphs { padding-top: clamp(28px, 3.6vw, 44px); }
-    /* a short note under the title on what follows, and one under the Q&A heading on the panel:
-       set like the photo captions (smaller, at 80%) so they read as notes, not as the lecture */
-    .lec-intro, .prose.qa-after p {
+    /* under the title, the byline in the serif the title card and thumbnail used; the name links
+       to Matthew's site but only shows it on hover */
+    .lec-by {
+      margin: clamp(8px, 1.1vw, 12px) 0 0;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: clamp(1.15rem, 1.75vw, 1.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .lec-by a { text-decoration: none; }
+    .lec-by a:hover, .lec-by a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    /* under the Q&A heading, a note on the panel, set like the photo captions (smaller, at 80%) */
+    .prose.qa-after p {
       font-size: clamp(0.95rem, 1.12vw, 1.02rem);
       line-height: 1.5;
       letter-spacing: -0.01em;
       color: rgba(246, 246, 248, 0.8);
     }
-    .lec-intro, .prose.qa-after p { max-width: 60ch; }
-    .lec-intro { margin: clamp(16px, 2.2vw, 24px) 0 0; }
-    .lec-intro a { text-decoration: none; }
-    .lec-intro a:hover, .lec-intro a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; }
+    .prose.qa-after p { max-width: 60ch; }
     /* the panel note a step larger than the top one; its links carry a faint underline that
        brightens on hover, so the names read first and the links stay quiet */
     .prose.qa-after p { font-size: clamp(1.02rem, 1.22vw, 1.1rem); max-width: 62ch; }
@@ -665,7 +675,7 @@
 
   <header class="wrap col lec-head" data-bg="black">
     <h1 class="lec-title"><a href="/"><span>The</span><span>Great</span><span>Conversation</span></a></h1>
-    <p class="lec-intro">The Great Conversation was a lecture delivered by <a href="https://matthewjordan.ca/" target="_blank" rel="noopener">Matthew Jordan</a> in Toronto.</p>
+    <p class="lec-by">a lecture by <a href="https://matthewjordan.ca/" target="_blank" rel="noopener">Matthew Jordan</a></p>
     <div class="head-meta">
       <p class="meta">May 27, 2026</p>
       <p class="listen">
