@@ -231,7 +231,17 @@
     }
     .lec-intro, .prose.qa-after p { max-width: 60ch; }
     .lec-intro { margin: clamp(16px, 2.2vw, 24px) 0 0; }
-    .qa-after a { text-decoration-thickness: 1px; }
+    /* the panel note a step larger than the top one; its links carry a faint underline that
+       brightens on hover, so the names read first and the links stay quiet */
+    .prose.qa-after p { font-size: clamp(1.02rem, 1.22vw, 1.1rem); max-width: 62ch; }
+    .qa-after a {
+      color: var(--fg);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(246, 246, 248, 0.38);
+      transition: text-decoration-color 0.2s ease;
+    }
+    .qa-after a:hover, .qa-after a:focus-visible { text-decoration-color: currentColor; }
     .qa-after { margin-bottom: calc(var(--beat) * 1.5); }
     .epi { margin: 0; }
     .epi + .epi { margin-top: 24px; }
@@ -653,7 +663,7 @@
 
   <header class="wrap col lec-head" data-bg="black">
     <h1 class="lec-title"><a href="/"><span>The</span><span>Great</span><span>Conversation</span></a></h1>
-    <p class="lec-intro">The Great Conversation featured a lecture by Matthew Jordan, PhD candidate in the history of science at Princeton University and founder of Hidden Rivers. The transcript of that lecture follows.</p>
+    <p class="lec-intro">The Great Conversation was a lecture delivered by Matthew Jordan in Toronto on May 27, 2026. The transcript of that lecture follows.</p>
     <div class="head-meta">
       <p class="meta">May 27, 2026</p>
       <p class="listen">
