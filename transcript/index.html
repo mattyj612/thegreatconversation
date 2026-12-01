@@ -674,15 +674,16 @@
     }
     .footer-inner a { text-decoration: none; }
 
-    /* ---------- EMAIL SIGN-UP (as on the home page), at the very bottom ---------- */
-    /* on black under the lecture, then on the Q&A's ultramarine once that's open, as the footer does */
-    .signup-band {
-      --band: var(--c-black);
-      background: var(--band);
-      padding: calc(var(--beat) * 1.5) 0 calc(var(--beat) * 2.5);
-      transition: background-color var(--unfurl) var(--unfurl-ease);
+    /* ---------- EMAIL SIGN-UP (as on the home page), at the end of the Q&A ---------- */
+    .qa-signup { --band: var(--c-ultra); margin-top: calc(var(--beat) * 2.5); }
+    .qa-next {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      line-height: 1.251;
+      letter-spacing: -0.025em;
+      max-width: 34ch;
     }
-    body:has(#qa.open) .signup-band, html:not(.js) .signup-band { --band: var(--c-ultra); }
+    .qa-next + .signup { margin-top: clamp(24px, 3vw, 36px); }
     .signup { max-width: 540px; }
     .signup-label {
       display: block;
@@ -1489,25 +1490,24 @@
             <p>And so I think if we can collectively try to change that, and create the conditions for that space, it will do far more than what we’re trying to do on this stage already, which is to make space in the cracks of those structures, which is important too. If you’re in a position to change these structures, or you want to organize with people, I think the highest leverage thing we can do is create as many spaces as possible for serious play.</p>
           </div>
         </div>
-      </div></div>
-    </section>
 
-    <!-- ============ EMAIL SIGN-UP, as on the home page ============ -->
-    <section class="signup-band" aria-label="Email updates">
-      <div class="wrap col">
-        <!-- Sends the address to the Google Apps Script in email-signup/Code.gs, which saves it to
-             our sign-up sheet (the input has no name, so it can't end up in the address bar). -->
-        <form class="signup" data-signup data-endpoint="https://script.google.com/macros/s/AKfycbyytPuapD7x0j9SyNouMOzXh0M32KyCZBxUbeLL2kqkGkJXjRzZqRsVGAQmIBmZC0z8/exec" novalidate>
-          <label class="body-copy signup-label" for="signup-email">To receive occasional updates on our goings-on.</label>
-          <div class="signup-bar">
-            <input id="signup-email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Email address" aria-describedby="signup-note">
-            <button type="submit">Subscribe</button>
-          </div>
-          <!-- spam trap: people never see this, bots tend to fill it in -->
-          <div class="signup-trap" aria-hidden="true"><label>Leave this blank <input type="text" data-trap tabindex="-1" autocomplete="off"></label></div>
-          <p class="signup-note" id="signup-note" role="status"></p>
-        </form>
-      </div>
+        <!-- the email sign-up, as on the home page; inside the Q&A so it only appears once that's open -->
+        <div class="wrap col qa-signup">
+          <p class="qa-next">Planning is now underway for The Great Conversation&nbsp;II, as part of Toronto Tech Week 2027. We look forward to being in dialogue again soon.</p>
+          <!-- Sends the address to the Google Apps Script in email-signup/Code.gs, which saves it to
+               our sign-up sheet (the input has no name, so it can't end up in the address bar). -->
+          <form class="signup" data-signup data-endpoint="https://script.google.com/macros/s/AKfycbyytPuapD7x0j9SyNouMOzXh0M32KyCZBxUbeLL2kqkGkJXjRzZqRsVGAQmIBmZC0z8/exec" novalidate>
+            <label class="body-copy signup-label" for="signup-email">To receive occasional updates on our goings-on.</label>
+            <div class="signup-bar">
+              <input id="signup-email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Email address" aria-describedby="signup-note">
+              <button type="submit">Subscribe</button>
+            </div>
+            <!-- spam trap: people never see this, bots tend to fill it in -->
+            <div class="signup-trap" aria-hidden="true"><label>Leave this blank <input type="text" data-trap tabindex="-1" autocomplete="off"></label></div>
+            <p class="signup-note" id="signup-note" role="status"></p>
+          </form>
+        </div>
+      </div></div>
     </section>
   </main>
 
