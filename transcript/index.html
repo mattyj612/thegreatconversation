@@ -221,10 +221,14 @@
     /* the quotes follow straight on from the title */
     .lec-head + main > .part:first-child { padding-top: 0; }
     .epigraphs { padding-top: clamp(28px, 3.6vw, 44px); }
-    /* a short note on what follows, before the epigraphs, and one after the Q&A on the panel */
-    .lec-intro { padding-top: clamp(28px, 3.6vw, 44px); }
-    .lec-intro + .epigraphs { padding-top: clamp(36px, 4.6vw, 60px); }
-    .qa-after { margin-top: calc(var(--beat) * 2); }
+    /* a short note under the title on what follows, and one under the Q&A heading on the panel */
+    .lec-intro {
+      margin: clamp(16px, 2.2vw, 24px) 0 0;
+      font-size: clamp(1.1rem, 1.31vw, 1.18rem);
+      line-height: 1.5;
+      letter-spacing: -0.012em;
+    }
+    .qa-after { margin-bottom: calc(var(--beat) * 1.5); }
     .epi { margin: 0; }
     .epi + .epi { margin-top: 24px; }
     .epi p {
@@ -645,6 +649,7 @@
 
   <header class="wrap col lec-head" data-bg="black">
     <h1 class="lec-title"><a href="/"><span>The</span><span>Great</span><span>Conversation</span></a></h1>
+    <p class="lec-intro">The Great Conversation featured a lecture by Matthew Jordan, PhD candidate in the history of science at Princeton University and founder of Hidden Rivers. The transcript of that lecture follows.</p>
     <div class="head-meta">
       <p class="meta">May 27, 2026</p>
       <p class="listen">
@@ -665,9 +670,6 @@
 
     <!-- ============ EPIGRAPHS AND OPENING (on black, until the first section card) ============ -->
     <section class="part" data-bg="black">
-      <div class="wrap col prose lec-intro">
-        <p>The Great Conversation featured a lecture by Matthew Jordan, PhD candidate in the history of science at Princeton University and founder of Hidden Rivers. The transcript of that lecture follows.</p>
-      </div>
       <div class="wrap col epigraphs">
         <blockquote class="epi">
           <p>“Practical people who believe themselves to be quite exempt from any intellectual influence are usually the slaves of some defunct economist. Madmen in authority, who hear voices in the air, are distilling their frenzy from some academic scribbler of a few years back.”</p>
@@ -1298,6 +1300,10 @@
 
         <div class="card"><h2>Q&amp;A</h2></div>
 
+        <div class="wrap col prose qa-after">
+          <p>Following the lecture was a panel discussion between Matthew Jordan (<a href="https://www.hiddenrivers.ca/" target="_blank" rel="noopener">Hidden Rivers</a>), Benjamin Parry (<a href="https://thetorontosociety.com/" target="_blank" rel="noopener">The Toronto Society</a>), Michelle Jia (<a href="https://irid.space/" target="_blank" rel="noopener">irid</a>), and Joss Murphy (<a href="https://wygo.world/" target="_blank" rel="noopener">Wygo</a>).</p>
+        </div>
+
         <div class="wrap col prose qa-text">
           <div class="turn asks">
             <div class="who">Chris</div>
@@ -1397,9 +1403,6 @@
             <p>Those things might seem small, but they make it really difficult to play in a serious way. I want us to do whatever we can at the highest levels to enable spontaneity, and also want us to reconnect with the part of our cultural heritage that values play. Canadians are not serious—serious as in dull!—people. It’s not like ordinary Canadians want the entire world to be super tidy and follow the rules. In many ways, we’ve inherited a political system that isn’t fully working for who we actually are.</p>
             <p>And so I think if we can collectively try to change that, and create the conditions for that space, it will do far more than what we’re trying to do on this stage already, which is to make space in the cracks of those structures, which is important too. If you’re in a position to change these structures, or you want to organize with people, I think the highest leverage thing we can do is create as many spaces as possible for serious play.</p>
           </div>
-        </div>
-        <div class="wrap col prose qa-after">
-          <p>Following the lecture was a panel discussion between Matthew Jordan (<a href="https://www.hiddenrivers.ca/" target="_blank" rel="noopener">Hidden Rivers</a>), Benjamin Parry (<a href="https://thetorontosociety.com/" target="_blank" rel="noopener">The Toronto Society</a>), Michelle Jia (<a href="https://irid.space/" target="_blank" rel="noopener">irid</a>), and Joss Murphy (<a href="https://wygo.world/" target="_blank" rel="noopener">Wygo</a>).</p>
         </div>
       </div></div>
     </section>
