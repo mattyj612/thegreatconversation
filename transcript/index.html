@@ -221,13 +221,17 @@
     /* the quotes follow straight on from the title */
     .lec-head + main > .part:first-child { padding-top: 0; }
     .epigraphs { padding-top: clamp(28px, 3.6vw, 44px); }
-    /* a short note under the title on what follows, and one under the Q&A heading on the panel */
-    .lec-intro {
-      margin: clamp(16px, 2.2vw, 24px) 0 0;
-      font-size: clamp(1.1rem, 1.31vw, 1.18rem);
+    /* a short note under the title on what follows, and one under the Q&A heading on the panel:
+       set like the photo captions (smaller, at 80%) so they read as notes, not as the lecture */
+    .lec-intro, .prose.qa-after p {
+      font-size: clamp(0.95rem, 1.12vw, 1.02rem);
       line-height: 1.5;
-      letter-spacing: -0.012em;
+      letter-spacing: -0.01em;
+      color: rgba(246, 246, 248, 0.8);
     }
+    .lec-intro, .prose.qa-after p { max-width: 60ch; }
+    .lec-intro { margin: clamp(16px, 2.2vw, 24px) 0 0; }
+    .qa-after a { text-decoration-thickness: 1px; }
     .qa-after { margin-bottom: calc(var(--beat) * 1.5); }
     .epi { margin: 0; }
     .epi + .epi { margin-top: 24px; }
