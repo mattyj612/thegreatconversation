@@ -221,6 +221,28 @@
     /* the quotes follow straight on from the title */
     .lec-head + main > .part:first-child { padding-top: 0; }
     .epigraphs { padding-top: clamp(28px, 3.6vw, 44px); }
+    /* a short note under the title on what follows, and one under the Q&A heading on the panel:
+       set like the photo captions (smaller, at 80%) so they read as notes, not as the lecture */
+    .lec-intro, .prose.qa-after p {
+      font-size: clamp(0.95rem, 1.12vw, 1.02rem);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: rgba(246, 246, 248, 0.8);
+    }
+    .lec-intro, .prose.qa-after p { max-width: 60ch; }
+    .lec-intro { margin: clamp(16px, 2.2vw, 24px) 0 0; }
+    /* the panel note a step larger than the top one; its links carry a faint underline that
+       brightens on hover, so the names read first and the links stay quiet */
+    .prose.qa-after p { font-size: clamp(1.02rem, 1.22vw, 1.1rem); max-width: 62ch; }
+    .qa-after a {
+      color: var(--fg);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(246, 246, 248, 0.38);
+      transition: text-decoration-color 0.2s ease;
+    }
+    .qa-after a:hover, .qa-after a:focus-visible { text-decoration-color: currentColor; }
+    .qa-after { margin-bottom: calc(var(--beat) * 1.5); }
     .epi { margin: 0; }
     .epi + .epi { margin-top: 24px; }
     .epi p {
@@ -641,8 +663,8 @@
 
   <header class="wrap col lec-head" data-bg="black">
     <h1 class="lec-title"><a href="/"><span>The</span><span>Great</span><span>Conversation</span></a></h1>
+    <p class="lec-intro">The Great Conversation is a lecture delivered by Matthew Jordan on May 27, 2026 at the Isabel Bader Theatre in Toronto.</p>
     <div class="head-meta">
-      <p class="meta">May 27, 2026</p>
       <p class="listen">
         <a href="https://www.youtube.com/live/FgXKsetK1M4" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
@@ -1290,6 +1312,10 @@
       </div>
 
         <div class="card"><h2>Q&amp;A</h2></div>
+
+        <div class="wrap col prose qa-after">
+          <p>Following the lecture was a panel discussion between Matthew Jordan (<a href="https://www.hiddenrivers.ca/" target="_blank" rel="noopener">Hidden Rivers</a>), Benjamin Parry (<a href="https://thetorontosociety.com/" target="_blank" rel="noopener">The Toronto Society</a>), Michelle Jia (<a href="https://irid.space/" target="_blank" rel="noopener">irid</a>), and Joss Murphy (<a href="https://wygo.world/" target="_blank" rel="noopener">Wygo</a>).</p>
+        </div>
 
         <div class="wrap col prose qa-text">
           <div class="turn asks">
