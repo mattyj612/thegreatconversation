@@ -45,13 +45,6 @@
       --cell: calc(100vw / var(--cols));
       --u: calc(var(--cell) / 64);
       --grid: rgba(174,190,255,0.16);
-      /* On computers the banner is cut to the height of the window, less enough room for the
-         first line of text below it to show. The cut is in whole cells: one off the top once
-         there are two or more to lose, the rest off the bottom. The grid moves up with the
-         art, so the squares stay on its lines. */
-      --peek: calc(var(--gap) + 1.9rem);
-      --art-h: clamp(calc(var(--u) * 832), round(down, calc(100svh - var(--peek)), var(--cell)), calc(var(--u) * 1152));
-      --cut: min(var(--cell), round(down, calc((var(--u) * 1152 - var(--art-h)) / 2), var(--cell)));
       --maxw: 1180px;
       --pad: clamp(20px, 5vw, 72px);
       /* one vertical rhythm between every block on the page */
@@ -90,7 +83,6 @@
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
       background-size: var(--cell) var(--cell);
-      background-position: 0 calc(var(--cut) * -1);
     }
 
     .wrap {
@@ -114,14 +106,14 @@
     .art {
       --x0: 0;
       position: relative;
-      height: var(--art-h);  /* up to 18 grid cells */
-      overflow: clip;
+      height: calc(var(--u) * 1152);  /* 18 grid cells */
+      overflow-x: clip;
       pointer-events: none;
     }
     .art > * {
       position: absolute;
       left: calc((var(--x) - var(--x0)) * var(--u));
-      top: calc(var(--y) * var(--u) - var(--cut));
+      top: calc(var(--y) * var(--u));
       width: calc(var(--w, 192) * var(--u));
       height: calc(var(--h, 192) * var(--u));
       background: var(--c, none);
@@ -132,7 +124,7 @@
     /* sized off the art, so the title sits exactly where it was drawn at every width */
     .title {
       position: absolute;
-      top: calc(var(--u) * 137.5 - var(--cut));
+      top: calc(var(--u) * 137.5);
       left: calc(var(--u) * 144);
       margin: 0;
       font-weight: 600;
@@ -287,15 +279,15 @@
        near-black, with plenty of space around the three ways in, then fades back to blue */
     #watch {
       --fade: clamp(70px, 7vw, 120px);
-      margin-top: calc(var(--gap) * 0.6);
-      padding: calc(var(--fade) + var(--gap) * 0.55) 0 calc(var(--fade) + var(--gap) * 0.45);
+      margin-top: calc(var(--gap) * 0.25);
+      padding: calc(var(--fade) + var(--gap) * 0.1) 0 var(--fade);
     }
     /* the room is wider than the text column, so the three ways in can be big */
     #watch .wrap { max-width: 1310px; }
-    #watch + .band { padding-top: calc(var(--gap) * 0.75); }
+    #watch + .band { padding-top: calc(var(--gap) * 0.35); }
     @media (max-width: 760px) {
-      #watch { --fade: 52px; --fade-b: 44px; margin-top: calc(var(--gap) * 0.45); padding: calc(var(--fade) + 22px) 0 calc(var(--fade-b) + 18px); }
-      #watch + .band { padding-top: 26px; }
+      #watch { --fade: 52px; --fade-b: 36px; margin-top: calc(var(--gap) * 0.2); padding: calc(var(--fade) + 4px) 0 var(--fade-b); }
+      #watch + .band { padding-top: 10px; }
       #watch .eyebrow { margin-bottom: 22px; }
       .ways { gap: 18px; }
     }
@@ -542,8 +534,8 @@
 
     /* phones: the right-hand half of the art, with the title underneath */
     @media (max-width: 699px) {
-      :root { --cols: 15; --cut: 0px; } /* the right-hand half */
-      .art { --x0: 960; height: calc(var(--u) * 1088); overflow: visible; overflow-x: clip; }
+      :root { --cols: 15; } /* the right-hand half */
+      .art { --x0: 960; height: calc(var(--u) * 1088); }
       .title {
         position: static;
         margin: clamp(30px, 9vw, 60px) var(--pad) 0;
@@ -621,10 +613,11 @@
 
   <!-- ============ PHOTOS ============ -->
   <section class="band" id="photos" aria-label="Photographs from the evening">
-    <div class="strip" data-strip data-count="15">
+    <div class="strip" data-strip data-count="16">
       <div class="strip-track" tabindex="0" aria-label="Photographs from the evening, scroll sideways">
         <img src="/photos/DSC02295.jpg" width="1200" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/RCL_5124.jpg" width="1201" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="/photos/RCL_5050.jpg" width="1800" height="1201" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/DSC02487.jpg" width="1200" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/RCL_5109.jpg" width="1800" height="1201" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/RCL_5207.jpg" width="1201" height="1799" alt="" aria-hidden="true" loading="lazy" draggable="false">
@@ -640,6 +633,7 @@
         <img src="/photos/livestream.jpg" width="1350" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/DSC02295.jpg" width="1200" height="1800" alt="Guests in conversation before the lecture" loading="eager" draggable="false">
         <img src="/photos/RCL_5124.jpg" width="1201" height="1800" alt="Kubla singing O Canada to open the evening" loading="eager" draggable="false">
+        <img src="/photos/RCL_5050.jpg" width="1800" height="1201" alt="Attendees reading the program before the lecture" loading="eager" draggable="false">
         <img src="/photos/DSC02487.jpg" width="1200" height="1800" alt="Matthew Jordan delivering the lecture" loading="eager" draggable="false">
         <img src="/photos/RCL_5109.jpg" width="1800" height="1201" alt="A packed theatre" loading="lazy" draggable="false">
         <img src="/photos/RCL_5207.jpg" width="1201" height="1799" alt="An attendee applauding from an armchair" loading="lazy" draggable="false">
@@ -655,6 +649,7 @@
         <img src="/photos/livestream.jpg" width="1350" height="1800" alt="The livestream crew at the sound desk" loading="lazy" draggable="false">
         <img src="/photos/DSC02295.jpg" width="1200" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/RCL_5124.jpg" width="1201" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
+        <img src="/photos/RCL_5050.jpg" width="1800" height="1201" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/DSC02487.jpg" width="1200" height="1800" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/RCL_5109.jpg" width="1800" height="1201" alt="" aria-hidden="true" loading="lazy" draggable="false">
         <img src="/photos/RCL_5207.jpg" width="1201" height="1799" alt="" aria-hidden="true" loading="lazy" draggable="false">
@@ -672,33 +667,18 @@
     </div>
   </section>
 
-  <!-- ============ FULL LECTURE ============ -->
-  <section class="band" id="watch">
+  <!-- ============ BOOK FAIR, WATCH PARTIES & THE THEME ============ -->
+  <section class="band" id="response">
     <div class="wrap">
-      <h2 class="eyebrow">The Lecture</h2>
-      <div class="ways">
-        <a class="way" href="https://www.youtube.com/live/FgXKsetK1M4" target="_blank" rel="noopener">
-          <span class="way-img tint"><img src="/photos/RCL_5205.jpg" width="1201" height="1800" alt="" loading="lazy" draggable="false" style="--pos: 50% 58%"></span>
-          <span class="way-label">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
-            Watch on YouTube
-          </span>
-        </a>
-        <!-- TODO: replace href with the Spotify link -->
-        <a class="way" href="#" target="_blank" rel="noopener" data-placeholder="spotify">
-          <span class="way-img"><img src="/photos/livestream.jpg" width="1350" height="1800" alt="" loading="lazy" draggable="false" style="--pos: 50% 62%"></span>
-          <span class="way-label">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5 15.9a.7.7 0 0 1-.9.2c-2.6-1.6-5.8-1.9-9.6-1a.7.7 0 1 1-.3-1.3c4.2-1 7.7-.6 10.6 1.2.3.2.4.6.2.9zm1.3-3a.9.9 0 0 1-1.2.3c-2.9-1.8-7.4-2.3-10.9-1.3a.9.9 0 1 1-.5-1.7c4-1.2 9-.6 12.3 1.5.4.3.6.8.3 1.2zm.1-3.1C14.9 8.7 9.1 8.5 5.7 9.5a1 1 0 1 1-.6-2c3.9-1.2 10.3-1 14.3 1.4a1 1 0 0 1-1 1.9z"/></svg>
-            Listen on Spotify
-          </span>
-        </a>
-        <a class="way" href="/transcript/" target="_blank" rel="noopener">
-          <span class="way-img"><img src="/photos/RCL_5050.jpg" width="1800" height="1201" alt="" loading="lazy" draggable="false" style="--pos: 50% 50%"></span>
-          <span class="way-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z"/><path d="M14 2.8v5h5"/><path d="M9 12h7M9 15.5h7M9 19h4.5"/></svg>
-            Read the Lecture
-          </span>
-        </a>
+      <div class="two-col">
+        <div class="col-text">
+          <p class="body-copy mid">The event brought together publications that are shaping the global conversation about technology: Colossus, Stripe Press, Asterisk, and Orbital Studies.</p>
+          <p class="body-copy mid">Ten groups gathered for watch parties around the world, on five continents, including in Tokyo, Lima, Wellington, and at a special screening in the House of Commons in Ottawa.</p>
+        </div>
+        <div class="col-text">
+          <p class="body-copy mid">One theme stood out above the rest: knowledge is embedded in social relationships and passed face-to-face. Books and artifacts are useful storage mechanisms, but knowledge lies in people, and follows them where they go.</p>
+          <p class="body-copy mid">We are all in dialogue with the thinkers and builders who precede us. It is our responsibility to situate ourselves in their lineages and continue their work.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -756,16 +736,33 @@
     </div>
   </section>
 
-  <!-- ============ BOOK FAIR & WATCH PARTIES ============ -->
-  <section class="band" id="response">
+  <!-- ============ FULL LECTURE ============ -->
+  <section class="band" id="watch">
     <div class="wrap">
-      <div class="two-col">
-        <div class="col-text">
-          <p class="body-copy mid">The event brought together publications that are shaping the global conversation about technology: Colossus, Stripe Press, Asterisk, and Orbital Studies.</p>
-        </div>
-        <div class="col-text">
-          <p class="body-copy mid">Ten groups gathered for watch parties around the world, on five continents, including in Tokyo, Lima, Wellington, and at a special screening in the House of Commons in Ottawa.</p>
-        </div>
+      <h2 class="eyebrow">The Lecture</h2>
+      <div class="ways">
+        <a class="way" href="https://www.youtube.com/live/FgXKsetK1M4" target="_blank" rel="noopener">
+          <span class="way-img tint"><img src="/photos/RCL_5205.jpg" width="1201" height="1800" alt="" loading="lazy" draggable="false" style="--pos: 50% 58%"></span>
+          <span class="way-label">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
+            Watch on YouTube
+          </span>
+        </a>
+        <!-- TODO: replace href with the Spotify link -->
+        <a class="way" href="#" target="_blank" rel="noopener" data-placeholder="spotify">
+          <span class="way-img"><img src="/photos/livestream.jpg" width="1350" height="1800" alt="" loading="lazy" draggable="false" style="--pos: 50% 62%"></span>
+          <span class="way-label">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5 15.9a.7.7 0 0 1-.9.2c-2.6-1.6-5.8-1.9-9.6-1a.7.7 0 1 1-.3-1.3c4.2-1 7.7-.6 10.6 1.2.3.2.4.6.2.9zm1.3-3a.9.9 0 0 1-1.2.3c-2.9-1.8-7.4-2.3-10.9-1.3a.9.9 0 1 1-.5-1.7c4-1.2 9-.6 12.3 1.5.4.3.6.8.3 1.2zm.1-3.1C14.9 8.7 9.1 8.5 5.7 9.5a1 1 0 1 1-.6-2c3.9-1.2 10.3-1 14.3 1.4a1 1 0 0 1-1 1.9z"/></svg>
+            Listen on Spotify
+          </span>
+        </a>
+        <a class="way" href="/transcript/" target="_blank" rel="noopener">
+          <span class="way-img"><img src="/photos/RCL_5050.jpg" width="1800" height="1201" alt="" loading="lazy" draggable="false" style="--pos: 50% 50%"></span>
+          <span class="way-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z"/><path d="M14 2.8v5h5"/><path d="M9 12h7M9 15.5h7M9 19h4.5"/></svg>
+            Read the Lecture
+          </span>
+        </a>
       </div>
     </div>
   </section>
