@@ -354,11 +354,6 @@
     }
     .way:hover .way-img img { transform: scale(1.04); }
     .way:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-    /* the podcast card: "Listen on" followed by the Spotify and Apple links */
-    .way-pod .way-label { flex-wrap: wrap; row-gap: 8px; }
-    .pod-links { display: flex; gap: 12px; }
-    .pod-links a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: rgba(246,246,248,0.5); }
-    .pod-links a:hover, .pod-links a:focus-visible { text-decoration-color: currentColor; }
     @media (max-width: 760px) {
       .ways { grid-template-columns: 1fr; }
       .way-img { aspect-ratio: 16 / 9; }
@@ -753,18 +748,13 @@
             Watch on YouTube
           </span>
         </a>
-        <!-- the podcast card holds two links, so the card itself isn't one -->
-        <div class="way way-pod">
+        <a class="way" href="https://thegreatconvo.substack.com/p/the-great-conversation" target="_blank" rel="noopener">
           <span class="way-img"><img src="/photos/livestream.jpg" width="1350" height="1800" alt="" loading="lazy" draggable="false" style="--pos: 50% 62%"></span>
           <span class="way-label">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v6.5A2.5 2.5 0 0 0 5.5 21H8v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h2.5a2.5 2.5 0 0 0 2.5-2.5V12a9 9 0 0 0-9-9z"/></svg>
-            Listen on
-            <span class="pod-links">
-              <a href="https://open.spotify.com/show/3wQjv5B6gWlc1LdQnOmkv0" target="_blank" rel="noopener">Spotify</a>
-              <a href="https://podcasts.apple.com/us/podcast/the-great-conversation/id6843023051" target="_blank" rel="noopener">Apple</a>
-            </span>
+            Listen as podcast
           </span>
-        </div>
+        </a>
         <a class="way" href="/transcript/" target="_blank" rel="noopener">
           <span class="way-img"><img src="/photos/RCL_5050.jpg" width="1800" height="1201" alt="" loading="lazy" draggable="false" style="--pos: 50% 50%"></span>
           <span class="way-label">
