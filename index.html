@@ -354,6 +354,11 @@
     }
     .way:hover .way-img img { transform: scale(1.04); }
     .way:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+    /* the podcast card: Spotify and Apple sit at the right of its label */
+    .way-pod .way-label { flex-wrap: wrap; row-gap: 8px; }
+    .pod-links { margin-left: auto; display: flex; gap: 14px; }
+    .pod-links a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: rgba(246,246,248,0.5); }
+    .pod-links a:hover, .pod-links a:focus-visible { text-decoration-color: currentColor; }
     @media (max-width: 760px) {
       .ways { grid-template-columns: 1fr; }
       .way-img { aspect-ratio: 16 / 9; }
@@ -748,14 +753,18 @@
             Watch on YouTube
           </span>
         </a>
-        <!-- TODO: replace href with the Spotify link -->
-        <a class="way" href="#" target="_blank" rel="noopener" data-placeholder="spotify">
+        <!-- the podcast card holds two links, so the card itself isn't one -->
+        <div class="way way-pod">
           <span class="way-img"><img src="/photos/livestream.jpg" width="1350" height="1800" alt="" loading="lazy" draggable="false" style="--pos: 50% 62%"></span>
           <span class="way-label">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5 15.9a.7.7 0 0 1-.9.2c-2.6-1.6-5.8-1.9-9.6-1a.7.7 0 1 1-.3-1.3c4.2-1 7.7-.6 10.6 1.2.3.2.4.6.2.9zm1.3-3a.9.9 0 0 1-1.2.3c-2.9-1.8-7.4-2.3-10.9-1.3a.9.9 0 1 1-.5-1.7c4-1.2 9-.6 12.3 1.5.4.3.6.8.3 1.2zm.1-3.1C14.9 8.7 9.1 8.5 5.7 9.5a1 1 0 1 1-.6-2c3.9-1.2 10.3-1 14.3 1.4a1 1 0 0 1-1 1.9z"/></svg>
-            Listen on Spotify
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v6.5A2.5 2.5 0 0 0 5.5 21H8v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h2.5a2.5 2.5 0 0 0 2.5-2.5V12a9 9 0 0 0-9-9z"/></svg>
+            Listen as podcast
+            <span class="pod-links">
+              <a href="https://open.spotify.com/show/3wQjv5B6gWlc1LdQnOmkv0" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/the-great-conversation/id6843023051" target="_blank" rel="noopener">Apple</a>
+            </span>
           </span>
-        </a>
+        </div>
         <a class="way" href="/transcript/" target="_blank" rel="noopener">
           <span class="way-img"><img src="/photos/RCL_5050.jpg" width="1800" height="1201" alt="" loading="lazy" draggable="false" style="--pos: 50% 50%"></span>
           <span class="way-label">
