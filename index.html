@@ -1066,7 +1066,7 @@
         body: new URLSearchParams({ email: input.value.trim(), leave_blank: trap.value }),
         signal: ctl.signal
       }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d.ok) { form.reset(); say('Welcome to The Great Conversation'); }
+        if (d.ok) { form.reset(); say('Thank you — you are now subscribed.'); }
         else if (d.error === 'invalid') say(INVALID, true);
         else throw new Error(d.error);
       }).catch(function () {
