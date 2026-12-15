@@ -681,10 +681,13 @@
     .social a { display: block; color: var(--fg); transition: transform 0.2s ease; }
     .social a:hover, .social a:focus-visible { transform: translateY(-2px); }
     .social svg { display: block; width: 19px; height: 19px; }
-    .footer-inner { align-items: center; }
+    /* three equal-width columns, so the icons sit on the page's centre line whatever the
+       lengths of the words either side */
+    .footer-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+    .footer-inner > :last-child { justify-self: end; }
     @media (max-width: 520px) {
-      .footer-inner { flex-wrap: wrap; }
-      .social { order: -1; flex-basis: 100%; gap: 22px; margin-bottom: 4px; }
+      .footer-inner { grid-template-columns: 1fr auto; row-gap: 14px; }
+      .social { order: -1; grid-column: 1 / -1; gap: 22px; }
     }
 
     /* ---------- EMAIL SIGN-UP (as on the home page), at the end of the Q&A ---------- */
