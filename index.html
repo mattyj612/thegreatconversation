@@ -357,6 +357,12 @@
     @media (max-width: 760px) {
       .ways { grid-template-columns: 1fr; }
       .way-img { aspect-ratio: 16 / 9; }
+      /* stacked on a phone, the dark night photos ran into the dark room: a fine light edge
+         and a little more light in the photos keep each card distinct */
+      .way { border: 1px solid rgba(255,255,255,0.32); }
+      .way-img { border-bottom: 1px solid rgba(255,255,255,0.22); }
+      .way-img img { filter: brightness(1.14) contrast(1.06); }
+      .way-img.tint::after { opacity: 0.6; }
     }
 
     /* Closing line above the team photo */
