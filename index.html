@@ -538,6 +538,17 @@
       letter-spacing: -0.01em;
     }
 
+    /* our accounts, as small marks between the name and the city */
+    .social { display: flex; align-items: center; gap: 18px; margin: 0; padding: 0; list-style: none; }
+    .social a { display: block; color: var(--fg); transition: transform 0.2s ease; }
+    .social a:hover, .social a:focus-visible { transform: translateY(-2px); }
+    .social svg { display: block; width: 19px; height: 19px; }
+    .footer-inner { align-items: center; }
+    @media (max-width: 520px) {
+      .footer-inner { flex-wrap: wrap; }
+      .social { order: -1; flex-basis: 100%; gap: 22px; margin-bottom: 4px; }
+    }
+
     /* phones: the right-hand half of the art, with the title underneath */
     @media (max-width: 699px) {
       :root { --cols: 15; } /* the right-hand half */
@@ -844,6 +855,12 @@
   <footer>
     <div class="footer-inner">
       <span>The Great Conversation</span>
+      <ul class="social" aria-label="The Great Conversation elsewhere">
+        <li><a href="https://www.instagram.com/_thegreatconvo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://x.com/_thegreatconvo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@thegreatconvo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></a></li>
+        <li><a href="https://thegreatconvo.substack.com/" target="_blank" rel="noopener" aria-label="Substack"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 8.24H1.46V5.41h21.08zM1.46 10.81V24L12 18.11 22.54 24V10.81zM22.54 0H1.46v2.84h21.08z"/></svg></a></li>
+      </ul>
       <span>Toronto</span>
     </div>
   </footer>
